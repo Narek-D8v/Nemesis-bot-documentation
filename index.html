@@ -1,1514 +1,2012 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Немесис — Документация</title>
-<style>
-  :root{
-    --bg:#0d1117;
-    --card:#161b22;
-    --text:#e6edf3;
-    --text-dim:#8b949e;
-    --blue:#58a6ff;
-    --orange:#f0883e;
-    --border:#30363d;
-    --code-bg:#1c2333;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.5;
-  }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Немесис | Документация Telegram Бота-Модератора</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-  /* ===== TOP BAR ===== */
-  header.hero{
-    padding:56px 20px 32px;
-    text-align:center;
-    border-bottom:1px solid var(--border);
-    background:
-      radial-gradient(600px 240px at 20% -20%, rgba(88,166,255,0.12), transparent),
-      radial-gradient(600px 240px at 80% -20%, rgba(240,136,62,0.10), transparent);
-  }
-  .hero-badge{
-    display:inline-block;
-    font-size:12px;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    color:var(--orange);
-    border:1px solid rgba(240,136,62,0.35);
-    background:rgba(240,136,62,0.08);
-    padding:4px 10px;
-    border-radius:999px;
-    margin-bottom:16px;
-  }
-  header.hero h1{
-    font-size:clamp(32px,5vw,48px);
-    margin:0 0 8px;
-    letter-spacing:-0.02em;
-  }
-  header.hero h1 span{color:var(--blue);}
-  header.hero p{
-    color:var(--text-dim);
-    max-width:640px;
-    margin:0 auto;
-    font-size:16px;
-  }
-  .stat-row{
-    display:flex;
-    gap:28px;
-    justify-content:center;
-    margin-top:28px;
-    flex-wrap:wrap;
-  }
-  .stat{
-    text-align:center;
-  }
-  .stat .num{
-    font-size:22px;
-    font-weight:700;
-    color:var(--text);
-    font-variant-numeric:tabular-nums;
-  }
-  .stat .label{
-    font-size:11px;
-    text-transform:uppercase;
-    letter-spacing:.06em;
-    color:var(--text-dim);
-  }
+        :root {
+            --bg-primary: #0f0f10;
+            --bg-secondary: #1a1a2e;
+            --bg-tertiary: #16213e;
+            --bg-card: #1e1e2e;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6b6b7b;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-green: #10b981;
+            --accent-orange: #f97316;
+            --accent-red: #ef4444;
+            --accent-cyan: #06b6d4;
+            --border-color: #2a2a3e;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            --glow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
 
-  /* ===== SEARCH (sticky) ===== */
-  .search-bar{
-    position:sticky;
-    top:0;
-    z-index:50;
-    background:rgba(13,17,23,0.92);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--border);
-    padding:14px 20px;
-  }
-  .search-inner{
-    max-width:1200px;
-    margin:0 auto;
-    display:flex;
-    gap:12px;
-    align-items:center;
-  }
-  #search{
-    flex:1;
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:8px;
-    padding:10px 14px 10px 38px;
-    color:var(--text);
-    font-size:14px;
-    outline:none;
-    background-image:none;
-  }
-  #search:focus{border-color:var(--blue);}
-  .search-wrap{position:relative;flex:1;}
-  .search-wrap svg{
-    position:absolute;left:12px;top:50%;transform:translateY(-50%);
-    width:16px;height:16px;color:var(--text-dim);pointer-events:none;
-  }
-  #search-count{
-    font-size:12px;
-    color:var(--text-dim);
-    white-space:nowrap;
-  }
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #e9ecef;
+            --bg-card: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a5a;
+            --text-muted: #6b6b7b;
+            --border-color: #e0e0e8;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --glow: 0 0 20px rgba(59, 130, 246, 0.2);
+        }
 
-  /* ===== LAYOUT ===== */
-  .layout{
-    max-width:1200px;
-    margin:0 auto;
-    display:grid;
-    grid-template-columns:240px 1fr;
-    gap:32px;
-    padding:32px 20px 80px;
-    align-items:start;
-  }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
 
-  /* ===== TOC ===== */
-  nav.toc{
-    position:sticky;
-    top:74px;
-    max-height:calc(100vh - 100px);
-    overflow-y:auto;
-    padding-right:8px;
-  }
-  nav.toc a{
-    display:block;
-    padding:6px 10px;
-    color:var(--text-dim);
-    text-decoration:none;
-    font-size:13px;
-    border-left:2px solid transparent;
-    border-radius:4px;
-    transition:color .15s, background .15s, border-color .15s;
-  }
-  nav.toc a:hover{color:var(--text);background:rgba(255,255,255,0.03);}
-  nav.toc a.active{
-    color:var(--blue);
-    border-left-color:var(--blue);
-    background:rgba(88,166,255,0.08);
-    font-weight:600;
-  }
-  nav.toc .toc-title{
-    font-size:11px;
-    text-transform:uppercase;
-    letter-spacing:.08em;
-    color:var(--text-dim);
-    padding:0 10px 8px;
-  }
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
 
-  /* ===== SECTIONS ===== */
-  main{min-width:0;}
-  section.category{
-    margin-bottom:48px;
-    scroll-margin-top:78px;
-  }
-  section.category h2{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    font-size:20px;
-    margin:0 0 6px;
-    padding-bottom:10px;
-    border-bottom:1px solid var(--border);
-  }
-  section.category h2 .icon{font-size:20px;}
-  section.category .cat-desc{
-    color:var(--text-dim);
-    font-size:13px;
-    margin:0 0 18px;
-  }
-  .cat-blue h2{color:var(--blue);}
-  .cat-orange h2{color:var(--orange);}
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
 
-  .cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
-    gap:14px;
-  }
+        .logo-icon {
+            font-size: 2rem;
+        }
 
-  .command-card{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:10px;
-    padding:16px;
-    transition:border-color .15s, transform .1s;
-  }
-  .command-card:hover{
-    border-color:var(--blue);
-  }
-  .command-header{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    gap:8px;
-    margin-bottom:8px;
-  }
-  .command-name{
-    font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
-    font-weight:700;
-    font-size:14px;
-    color:var(--text);
-  }
-  .command-synonyms{
-    font-size:11px;
-    color:var(--text-dim);
-    font-style:italic;
-  }
-  .command-rank{
-    margin-left:auto;
-    font-size:10px;
-    text-transform:uppercase;
-    letter-spacing:.04em;
-    padding:3px 8px;
-    border-radius:999px;
-    white-space:nowrap;
-  }
-  .rank-all{background:rgba(63,185,80,0.12);color:#3fb950;border:1px solid rgba(63,185,80,0.3);}
-  .rank-mod{background:rgba(88,166,255,0.12);color:var(--blue);border:1px solid rgba(88,166,255,0.3);}
-  .rank-2{background:rgba(240,136,62,0.12);color:var(--orange);border:1px solid rgba(240,136,62,0.3);}
-  .rank-3{background:rgba(219,109,40,0.14);color:#e0793a;border:1px solid rgba(219,109,40,0.35);}
-  .rank-4{background:rgba(248,81,73,0.12);color:#f85149;border:1px solid rgba(248,81,73,0.3);}
-  .rank-5{background:rgba(248,81,73,0.2);color:#ff7b72;border:1px solid rgba(248,81,73,0.5);}
+        .search-container {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 2rem;
+            position: relative;
+        }
 
-  .command-description{
-    font-size:13px;
-    color:var(--text-dim);
-    margin-bottom:12px;
-  }
-  .command-example{
-    background:var(--code-bg);
-    border:1px solid var(--border);
-    border-radius:6px;
-    padding:8px 10px;
-    cursor:pointer;
-    position:relative;
-    transition:border-color .15s;
-  }
-  .command-example:hover{border-color:var(--blue);}
-  .command-example code{
-    display:block;
-    font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
-    font-size:12.5px;
-    color:#a5d6ff;
-    white-space:pre-wrap;
-    word-break:break-word;
-  }
-  .command-example .copy-hint{
-    position:absolute;
-    right:8px;
-    top:8px;
-    font-size:10px;
-    color:var(--text-dim);
-    opacity:0;
-    transition:opacity .15s;
-  }
-  .command-example:hover .copy-hint{opacity:1;}
-  .command-example.copied{border-color:#3fb950;}
-  .command-example.copied .copy-hint{opacity:1;color:#3fb950;}
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1.5rem 0.75rem 3rem;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
 
-  .no-results{
-    display:none;
-    text-align:center;
-    color:var(--text-dim);
-    padding:60px 20px;
-    font-size:14px;
-  }
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: var(--glow);
+        }
 
-  /* ===== FOOTER ===== */
-  footer{
-    text-align:center;
-    padding:32px 20px 48px;
-    color:var(--text-dim);
-    font-size:12px;
-    border-top:1px solid var(--border);
-  }
-  footer span{color:var(--orange);}
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
 
-  /* ===== MOBILE ===== */
-  @media (max-width:860px){
-    .layout{grid-template-columns:1fr;}
-    nav.toc{
-      position:static;
-      max-height:none;
-      display:flex;
-      flex-wrap:wrap;
-      gap:4px;
-      padding:0 0 20px;
-      border-bottom:1px solid var(--border);
-      margin-bottom:20px;
-    }
-    nav.toc .toc-title{display:none;}
-    nav.toc a{
-      border:1px solid var(--border);
-      border-left:1px solid var(--border);
-      font-size:12px;
-      padding:6px 10px;
-    }
-    nav.toc a.active{border-color:var(--blue);}
-    .stat-row{gap:18px;}
-  }
-</style>
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle {
+            width: 50px;
+            height: 50px;
+            border: none;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-blue);
+            transform: scale(1.05);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            width: 50px;
+            height: 50px;
+            border: none;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 70px;
+            width: 280px;
+            height: calc(100vh - 70px);
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            padding: 2rem 0;
+            transition: transform 0.3s ease;
+            z-index: 999;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 3px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-blue);
+        }
+
+        .nav-category {
+            padding: 0.75rem 1.5rem;
+            margin: 0.25rem 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .nav-category:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            transform: translateX(5px);
+        }
+
+        .nav-category.active {
+            background: var(--accent-blue);
+            color: white;
+            box-shadow: var(--glow);
+        }
+
+        .nav-icon {
+            font-size: 1.3rem;
+            width: 30px;
+            text-align: center;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            margin-top: 70px;
+            padding: 3rem;
+            min-height: calc(100vh - 70px);
+        }
+
+        .category-section {
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 2px solid var(--border-color);
+        }
+
+        .category-title {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--glow);
+            border-color: var(--accent-blue);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-content {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .command {
+            display: inline-block;
+            background: var(--bg-tertiary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: var(--accent-cyan);
+            margin: 0.2rem 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .command:hover {
+            background: var(--accent-blue);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .premium-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f59e0b, #eab308);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .rank-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-tertiary);
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-blue);
+            margin: 0.5rem 0;
+        }
+
+        .rank-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            width: 40px;
+            text-align: center;
+        }
+
+        .rank-info {
+            flex: 1;
+        }
+
+        .rank-title {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .rank-description {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .info-block {
+            background: var(--bg-tertiary);
+            border-left: 4px solid var(--accent-green);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .warning-block {
+            background: var(--bg-tertiary);
+            border-left: 4px solid var(--accent-orange);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .list-item {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .button-demo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            margin: 0.25rem;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+        }
+
+        .button-demo:hover {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+            transform: scale(1.02);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+        }
+
+        .no-results-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                margin-left: 0;
+                padding: 2rem 1.5rem;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .search-container {
+                margin: 0 1rem;
+                max-width: 300px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header {
+                padding: 0 1rem;
+            }
+
+            .logo span {
+                display: none;
+            }
+
+            .search-container {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                margin: 0;
+                max-width: none;
+                padding: 1rem;
+                background: var(--bg-secondary);
+                border-bottom: 1px solid var(--border-color);
+                z-index: 998;
+            }
+
+            .main-content {
+                margin-top: 130px;
+                padding: 1.5rem 1rem;
+            }
+
+            .category-title {
+                font-size: 1.5rem;
+            }
+
+            .cards-grid {
+                gap: 1rem;
+            }
+        }
+
+        .copy-notification {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--accent-green);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 9999;
+        }
+
+        .copy-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--accent-blue);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .scroll-top:hover {
+            background: var(--accent-cyan);
+            transform: scale(1.1);
+        }
+    </style>
 </head>
-<body>
+<body data-theme="dark">
+    
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">🤖</span>
+            <span>Немесис</span>
+        </div>
+        
+        <div class="search-container">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="searchInput" placeholder="Поиск команд, функций...">
+        </div>
+        
+        <div class="header-controls">
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+    </header>
 
-<header class="hero">
-  <span class="hero-badge">Документация модератора</span>
-  <h1>Бот <span>Немесис</span> <span style="color:var(--orange)">(Немуся)</span></h1>
-  <p>Полноценная система модерации Telegram-групп: ранги, варны, муты, баны, кики, триггеры, байесовский антиспам-фильтр и премиум-функции.</p>
-  <div class="stat-row">
-    <div class="stat"><div class="num" id="stat-commands">0</div><div class="label">команд</div></div>
-    <div class="stat"><div class="num" id="stat-categories">0</div><div class="label">категорий</div></div>
-    <div class="stat"><div class="num">5</div><div class="label">уровней ранга</div></div>
-  </div>
-</header>
+    <aside class="sidebar" id="sidebar">
+        <nav class="nav-category active" data-section="overview">
+            <span class="nav-icon">📖</span>
+            <span>Обзор</span>
+        </nav>
+        <nav class="nav-category" data-section="commands">
+            <span class="nav-icon">⌨️</span>
+            <span>Основные команды</span>
+        </nav>
+        <nav class="nav-category" data-section="menu">
+            <span class="nav-icon">🎛️</span>
+            <span>Меню и кнопки</span>
+        </nav>
+        <nav class="nav-category" data-section="protection">
+            <span class="nav-icon">🔐</span>
+            <span>Защита</span>
+        </nav>
+        <nav class="nav-category" data-section="settings">
+            <span class="nav-icon">⚙️</span>
+            <span>Настройки</span>
+        </nav>
+        <nav class="nav-category" data-section="premium">
+            <span class="nav-icon">💎</span>
+            <span>Премиум</span>
+        </nav>
+        <nav class="nav-category" data-section="stats">
+            <span class="nav-icon">📊</span>
+            <span>Статистика</span>
+        </nav>
+        <nav class="nav-category" data-section="moderation">
+            <span class="nav-icon">🛡️</span>
+            <span>Автомодерация</span>
+        </nav>
+        <nav class="nav-category" data-section="ranks">
+            <span class="nav-icon">👑</span>
+            <span>Ранги и права</span>
+        </nav>
+    </aside>
 
-<div class="search-bar">
-  <div class="search-inner">
-    <div class="search-wrap">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input id="search" type="text" placeholder="Поиск команды: название, синоним, описание…" autocomplete="off">
+    <main class="main-content" id="mainContent">
+        
+        <!-- Обзор -->
+        <section class="category-section" id="overview">
+            <div class="category-header">
+                <div class="category-icon">🤖</div>
+                <h1 class="category-title">Немесис — Бот-Модератор</h1>
+            </div>
+            
+            <div class="info-block">
+                <strong>Немесис</strong> — мощный бот-модератор для Telegram с расширенными функциями защиты, автоматической модерацией и гибкой системой управления правами.
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-title">🚀 Быстрый старт</div>
+                    <div class="card-content">
+                        <p>Добавьте бота в группу и выдайте права администратора. Используйте <span class="command">/start</span> для открытия главного меню.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📱 Основные команды</div>
+                    <div class="card-content">
+                        <p><span class="command">/start</span> — главное меню</p>
+                        <p><span class="command">/help</span> — справка</p>
+                        <p><span class="command">/commands</span> — полная документация</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🎯 Возможности</div>
+                    <div class="card-content">
+                        <p>✅ Антиспам и антифлуд</p>
+                        <p>✅ Система предупреждений</p>
+                        <p>✅ Капча для новичков</p>
+                        <p>✅ Фильтры контента</p>
+                        <p>✅ Гибкая система рангов</p>
+                        <p>✅ Байесовский спам-фильтр</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Основные команды -->
+        <section class="category-section" id="commands">
+            <div class="category-header">
+                <div class="category-icon">⌨️</div>
+                <h1 class="category-title">Основные команды</h1>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-title">👤 Повышение / Назначение</div>
+                    <div class="card-content">
+                        <p><span class="command">!модер</span> <span class="command">+модер</span> + @username — назначить модератором (ранг 1)</p>
+                        <p><span class="command">!админ</span> + @username — назначить администратором</p>
+                        <p><span class="command">!модер 3</span> + @username — назначить с рангом 3</p>
+                        <p><span class="command">!!</span> = ранг 2, <span class="command">!!!</span> = ранг 3</p>
+                        <p><span class="command">повысить</span> + @username — повысить на 1 ранг</p>
+                        <p><span class="command">понизить</span> + @username — понизить на 1 ранг</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            Можно использовать как команду, так и ответ на сообщение пользователя
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">❌ Снятие полномочий</div>
+                    <div class="card-content">
+                        <p><span class="command">снять</span> <span class="command">разжаловать</span> + @username — снять с должности</p>
+                        <p><span class="command">!снять всех</span> — снять всех модераторов (только Создатель)</p>
+                        <p><span class="command">снять вышедших</span> — снять покинувших группу</p>
+                        <p><span class="command">!снимаю полномочия</span> — добровольная отставка</p>
+                        <p><span class="command">!ухожу в отставку</span> — альтернативный вариант</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">👑 Передача создателя</div>
+                    <div class="card-content">
+                        <p><span class="command">!передать создателя</span> + @username — передать права Создателя (ранг 5)</p>
+                        <p><span class="command">восстановить создателя</span> — восстановить себе ранг 5</p>
+                        <div class="warning-block" style="margin-top: 1rem;">
+                            ⚠️ Доступно только владельцу чата в Telegram
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">⚠️ Предупреждения (варны)</div>
+                    <div class="card-content">
+                        <p><span class="command">варн</span> <span class="command">пред</span> + @username + причина — выдать предупреждение</p>
+                        <p><span class="command">варны</span> <span class="command">варнлист</span> — список всех предупреждений</p>
+                        <p><span class="command">мои варны</span> — ваши предупреждения</p>
+                        <p><span class="command">-варн</span> + @username — снять последнее</p>
+                        <p><span class="command">снять варны все</span> + @username — снять все</p>
+                        <p><span class="command">снять варны номер N</span> — снять по номеру</p>
+                        <p><span class="command">снять варны N</span> — снять N последних</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            При достижении лимита (по умолчанию 3) — автоматический бан
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🔇 Мут</div>
+                    <div class="card-content">
+                        <p><span class="command">мут</span> + @username [время] [причина] — ограничить отправку</p>
+                        <p><span class="command">-мут</span> <span class="command">размут</span> <span class="command">говори</span> — снять мут</p>
+                        <p><span class="command">муты</span> <span class="command">!mutes</span> — список замученных</p>
+                        <p><span class="command">проверить мут</span> + @username — проверка статуса</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            Формат времени: <span class="command">5м</span> <span class="command">2ч</span> <span class="command">1д</span> <span class="command">7д</span> <span class="command">30д</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🚫 Бан</div>
+                    <div class="card-content">
+                        <p><span class="command">бан</span> <span class="command">чс</span> + @username [время] [причина] — заблокировать</p>
+                        <p><span class="command">разбан</span> <span class="command">вернуть</span> <span class="command">!unban</span> — разблокировать</p>
+                        <p><span class="command">банлист</span> <span class="command">!banlist</span> — список забаненных</p>
+                        <p><span class="command">причина</span> + @username — узнать причину бана</p>
+                        <p><span class="command">!амнистия</span> — снять все баны в чате</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">👢 Кик (исключение)</div>
+                    <div class="card-content">
+                        <p><span class="command">кик</span> + @username [причина] — исключить пользователя</p>
+                        <p><span class="command">кик неактив [время]</span> — исключить неактивных (по умолчанию 30д)</p>
+                        <p><span class="command">кик актив [время]</span> — исключить недавно активных</p>
+                        <p><span class="command">кик нов [время]</span> — исключить новичков (по умолчанию 10ч)</p>
+                        <p><span class="command">кик удалён</span> <span class="command">кик собак</span> — удалённые аккаунты</p>
+                        <p><span class="command">кик молч [время]</span> — исключить молчунов</p>
+                        <p><span class="command">кик по смс N [время]</span> — написавших меньше N сообщений</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🗑️ Очистка сообщений</div>
+                    <div class="card-content">
+                        <p><span class="command">-смс N</span> (ответ на сообщение) — удалить N сообщений выше</p>
+                        <p><span class="command">-смс</span> (ответ) — удалить одно сообщение</p>
+                        <p><span class="command">-смс N тихо</span> — удалить без уведомления</p>
+                        <p><span class="command">!пург N</span> <span class="command">!purge N</span> — массовая очистка снизу</p>
+                        <p><span class="command">!пург N тихо</span> — без уведомления</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            Лимит: до 100 для обычных, 1000 для премиум
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">⚡ Триггеры</div>
+                    <div class="card-content">
+                        <p><span class="command">+триггер &lt;тип&gt; &lt;действие&gt; [время]</span> — добавить</p>
+                        <p><span class="command">-триггер &lt;тип&gt;</span> — удалить</p>
+                        <p><span class="command">триггеры</span> — список активных</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            <strong>Типы:</strong> спам, ссылки, мат, инвайт, капс, флуд, custom<br>
+                            <strong>Действия:</strong> warn, mute, ban, kick, delete<br>
+                            <strong>Пример:</strong> <span class="command">+триггер мат mute 10м</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🎁 Наследство</div>
+                    <div class="card-content">
+                        <p><span class="command">+завещание</span> <span class="command">+наследство</span> + @username — оставить завещание</p>
+                        <p><span class="command">моё завещание</span> — показать ваше завещание</p>
+                        <p><span class="command">-завещание</span> — отменить завещание</p>
+                        <p><span class="command">вступить в наследство</span> + @username — получить ранг умершего/ушедшего</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">👥 Информация об админах</div>
+                    <div class="card-content">
+                        <p><span class="command">кто админ</span> <span class="command">а судьи кто</span> <span class="command">!staff</span> — список модераторов</p>
+                        <p><span class="command">кто назначил</span> + @username — кто назначил модератора</p>
+                        <p><span class="command">созвать</span> <span class="command">позвать</span> — упомянуть всех модераторов</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📋 Логи модераторов</div>
+                    <div class="card-content">
+                        <p><span class="command">модер лог</span> — последние действия модераторов</p>
+                        <p><span class="command">модер лог от @username</span> — логи конкретного модератора</p>
+                        <p><span class="command">твой модер лог</span> + @username — логи по пользователю</p>
+                        <p><span class="command">мой модер лог</span> — ваши логи</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">⚙️ Настройка команд</div>
+                    <div class="card-content">
+                        <p><span class="command">дк &lt;команда&gt; &lt;ранг&gt;</span> — установить минимальный ранг для команды</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            <strong>Пример:</strong> <span class="command">дк бан 3</span> — банить могут только с рангом 3+<br><br>
+                            <strong>Команды:</strong> warn, unwarn, mute, unmute, ban, unban, kick, amnesty, banlist, admin_list, admin_call, promote, demote
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🏷️ Дополнительные настройки</div>
+                    <div class="card-content">
+                        <p><span class="command">+модер теги</span> — включить подпись модератора</p>
+                        <p><span class="command">-модер теги</span> — выключить подпись</p>
+                        <p><span class="command">+мой онлайн</span> — отслеживание онлайна</p>
+                        <p><span class="command">-мой онлайн</span> — выключить отслеживание</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">⚖️ Лимиты и периоды</div>
+                    <div class="card-content">
+                        <p><span class="command">варны лимит N</span> — лимит предупреждений до бана</p>
+                        <p><span class="command">варны чс [время]</span> — срок бана по лимиту</p>
+                        <p><span class="command">варны период [время]</span> — срок хранения предупреждения</p>
+                        <p><span class="command">мут период [время]</span> — срок мута по умолчанию</p>
+                        <p><span class="command">бан период [время]</span> — срок бана по умолчанию</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🔍 Сканирование<span class="premium-badge">💎 ПРЕМИУМ</span></div>
+                    <div class="card-content">
+                        <p><span class="command">/scan [URL]</span> (ответ на файл/ссылку) — проверка через VirusTotal</p>
+                        <p><span class="command">/export_stats [N дней | all]</span> — выгрузка логов в CSV</p>
+                    </div>
+                </div>
+
+                <!-- Удалена карточка "🎁 Подарки" -->
+            </div>
+        </section>
+
+        <!-- Меню и кнопки -->
+        <section class="category-section" id="menu">
+            <div class="category-header">
+                <div class="category-icon">🎛️</div>
+                <h1 class="category-title">Меню и кнопки</h1>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-title">🏠 Главное меню</div>
+                    <div class="card-content">
+                        <p>Команда: <span class="command">/start</span></p>
+                        <div style="margin-top: 1rem;">
+                            <span class="button-demo">🔐 Защита</span>
+                            <span class="button-demo">⚙️ Настройки</span>
+                            <span class="button-demo">💎 Премиум</span>
+                            <span class="button-demo">📊 Статистика</span>
+                            <span class="button-demo">📋 Логи</span>
+                            <span class="button-demo">👥 Админы</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🔐 Защита</div>
+                    <div class="card-content">
+                        <p><span class="button-demo">🚫 Антиспам Вкл/Выкл</span> — защита от флуда</p>
+                        <p><span class="button-demo">📊 Порог: N</span> — лимит сообщений/мин (3/5/10/15/∞)</p>
+                        <p><span class="button-demo">🧩 Капча Вкл/Выкл</span> — капча для новичков</p>
+                        <p><span class="button-demo">🔘 Кнопка / 🔢 Математика</span> — тип капчи</p>
+                        <p><span class="button-demo">🔗 Ссылки Вкл/Выкл</span> — фильтр ссылок</p>
+                        <p><span class="button-demo">🗑 Удалять / ⚠️ Предупреждать / 🔇 Мутить</span> — действие</p>
+                        <p><span class="button-demo">🤬 Мат Вкл/Выкл</span> — фильтр мата</p>
+                        <p><span class="button-demo">⭐ Замена / 🗑 Удаление</span> — обработка мата</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🛡️ Дополнительная защита</div>
+                    <div class="card-content">
+                        <p><span class="button-demo">🔁 Повторы</span> — блокировка повторяющихся сообщений</p>
+                        <p><span class="button-demo">📢 Упоминания</span> — блокировка @all и @everyone</p>
+                        <p><span class="button-demo">🧠 Байес Вкл/Выкл</span> — байесовский спам-фильтр</p>
+                        <p><span class="button-demo">🎯 Порог: 70%</span> — чувствительность (50-90%)</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🛡️ VirusTotal<span class="premium-badge">💎 ПРЕМИУМ</span></div>
+                    <div class="card-content">
+                        <p><span class="button-demo">🛡️ VirusTotal Вкл/Выкл</span> — автопроверка ссылок</p>
+                        <p><span class="button-demo">📁 Сканировать файлы Вкл/Выкл</span> — проверка файлов</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            Автоматическая проверка всех ссылок и файлов через VirusTotal API
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">👋 Приветствие</div>
+                    <div class="card-content">
+                        <p><span class="button-demo">👋 Приветствие Вкл/Выкл</span> — включить приветствие</p>
+                        <p><span class="button-demo">✏️ Изменить текст</span> — настроить сообщение</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            Используйте <span class="command">{username}</span> для имени пользователя
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🚪 Прощание</div>
+                    <div class="card-content">
+                        <p><span class="button-demo">🚪 Прощание Вкл/Выкл</span> — включить прощание</p>
+                        <p><span class="button-demo">✏️ Изменить текст</span> — настроить сообщение</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">⚙️ Настройки</div>
+                    <div class="card-content">
+                        <p><span class="button-demo">⚠️ Предупреждения Вкл/Выкл</span> — система варнов</p>
+                        <p><span class="button-demo">🔄 После N</span> — автомут после N предупреждений</p>
+                        <p><span class="button-demo">🤖 Бан ботов Вкл/Выкл</span> — авто-бан ботов</p>
+                        <p><span class="button-demo">📅 Возраст 3дн</span> — минимальный возраст аккаунта</p>
+                        <p><span class="button-demo">🖼 Без аватарки Вкл/Выкл</span> — блокировка без аватарки</p>
+                        <p><span class="button-demo">🚫 Инвайт-ссылки</span> — блокировка пригласительных</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📝 Системные настройки</div>
+                    <div class="card-content">
+                        <p><span class="button-demo">📝 Логи Вкл/Выкл</span> — ведение логов</p>
+                        <p><span class="button-demo">📮 Репорты Вкл/Выкл</span> — приём жалоб</p>
+                        <p><span class="button-demo">🧹 Очистка Вкл/Выкл</span> — кнопка очистки чата</p>
+                        <p><span class="button-demo">🚫 Команды Вкл/Выкл</span> — блокировка команд ботов</p>
+                        <p><span class="button-demo">📢 Команды = спам Вкл/Выкл</span> — считать команды спамом</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🎯 Уровень агрессивности</div>
+                    <div class="card-content">
+                        <p>Быстрая настройка всех фильтров одним кликом:</p>
+                        <p><span class="button-demo">0 — Мягкий</span> — минимальные ограничения</p>
+                        <p><span class="button-demo">1 — Средний</span> — стандартная защита</p>
+                        <p><span class="button-demo">2 — Строгий</span> — усиленная модерация</p>
+                        <p><span class="button-demo">3 — Параноик</span> — максимальная защита</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">💎 Премиум</div>
+                    <div class="card-content">
+                        <p><span class="button-demo">Личный: статус</span> — личный премиум</p>
+                        <p><span class="button-demo">Групповой: статус</span> — групповой премиум</p>
+                        <p><span class="button-demo">💳 Купить личный (10 ⭐ / 30 дней)</span></p>
+                        <p><span class="button-demo">💳 Купить групповой (5 ⭐ / 30 дней)</span></p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📊 Статистика</div>
+                    <div class="card-content">
+                        <p><span class="button-demo">📅 День</span> — статистика за день</p>
+                        <p><span class="button-demo">📆 Неделя</span> — статистика за неделю</p>
+                        <p><span class="button-demo">📅 Месяц</span> — статистика за месяц</p>
+                        <p><span class="button-demo">🔄 Обновить</span> — обновить данные</p>
+                        <p><span class="button-demo">🏆 Топ нарушителей</span> <span class="premium-badge">💎</span></p>
+                        <p><span class="button-demo">📈 Расширенная</span> <span class="premium-badge">💎</span></p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📋 Логи</div>
+                    <div class="card-content">
+                        <p><span class="button-demo">🔄 Обновить</span> — обновить логи</p>
+                        <p><span class="button-demo">📮 Репорты</span> — нерассмотренные жалобы</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">👥 Админы<span class="premium-badge">💎 ПРЕМИУМ</span></div>
+                    <div class="card-content">
+                        <p><strong>Белый список:</strong></p>
+                        <p><span class="button-demo">➕ Добавить пользователя</span></p>
+                        <p><span class="button-demo">➖ Удалить пользователя</span></p>
+                        <p><span class="button-demo">📋 Список</span></p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">⛔ Чёрный список<span class="premium-badge">💎 ПРЕМИУМ</span></div>
+                    <div class="card-content">
+                        <p><span class="button-demo">➕ Добавить слово</span></p>
+                        <p><span class="button-demo">➖ Удалить слово</span></p>
+                        <p><span class="button-demo">📋 Слова</span></p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            Автоматическое удаление сообщений с запрещёнными словами
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🌙 Ночной режим<span class="premium-badge">💎 ПРЕМИУМ</span></div>
+                    <div class="card-content">
+                        <p><span class="button-demo">Вкл/Выкл</span> — включить ночной режим</p>
+                        <p><span class="button-demo">⏰ Начало</span> — час начала (0-23)</p>
+                        <p><span class="button-demo">⏰ Конец</span> — час окончания (0-23)</p>
+                        <p><span class="button-demo">⚡ Действие</span> — Мут / Бан / Предупреждение</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            Автоматическая модерация в указанное время
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📋 Автопостинг правил<span class="premium-badge">💎 ПРЕМИУМ</span></div>
+                    <div class="card-content">
+                        <p><span class="button-demo">📋 Автопостинг Вкл/Выкл</span></p>
+                        <p><span class="button-demo">⏰ Время</span> — установить время (ЧЧ:ММ)</p>
+                        <p><span class="button-demo">✏️ Изменить текст</span> — редактировать правила</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            Ежедневная автоматическая отправка правил чата
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Защита -->
+        <section class="category-section" id="protection">
+            <div class="category-header">
+                <div class="category-icon">🔐</div>
+                <h1 class="category-title">Система защиты</h1>
+            </div>
+
+            <div class="info-block">
+                Комплексная система защиты от спама, флуда и нежелательного контента. Настраивается через меню <span class="command">/start</span> → 🔐 Защита
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-title">🚫 Антиспам/Антифлуд</div>
+                    <div class="card-content">
+                        <p>Защита от превышения лимита сообщений в минуту</p>
+                        <p><strong>Пороги:</strong> 3, 5, 10, 15 сообщений или ∞ (отключено)</p>
+                        <p><strong>Действие:</strong> автоматический мут при превышении</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            Отслеживает частоту сообщений от каждого пользователя
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🧩 Капча</div>
+                    <div class="card-content">
+                        <p>Проверка новых участников перед допуском в чат</p>
+                        <p><strong>Типы капчи:</strong></p>
+                        <p>🔘 Кнопка — простое нажатие "Я не робот"</p>
+                        <p>🔢 Математика — решить пример (например, 5 + 3)</p>
+                        <div class="warning-block" style="margin-top: 1rem;">
+                            При неудаче — автоматический кик или бан
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🔗 Фильтр ссылок</div>
+                    <div class="card-content">
+                        <p>Контроль внешних ссылок в сообщениях</p>
+                        <p><strong>Действия:</strong></p>
+                        <p>🗑 Удалять — немедленное удаление</p>
+                        <p>⚠️ Предупреждать — выдача предупреждения</p>
+                        <p>🔇 Мутить — ограничение на отправку сообщений</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🤬 Фильтр мата</div>
+                    <div class="card-content">
+                        <p>Автоматическая обработка нецензурной лексики</p>
+                        <p><strong>Режимы:</strong></p>
+                        <p>⭐ Замена — замена на символы *** </p>
+                        <p>🗑 Удаление — полное удаление сообщения</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            Использует встроенный словарь нецензурных слов
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🔁 Блокировка повторов</div>
+                    <div class="card-content">
+                        <p>Защита от повторяющихся сообщений</p>
+                        <p>Автоматически определяет и блокирует пользователей, отправляющих одинаковые сообщения подряд</p>
+                        <div class="warning-block" style="margin-top: 1rem;">
+                            Действие: мут на определённое время
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📢 Блокировка упоминаний</div>
+                    <div class="card-content">
+                        <p>Защита от массовых упоминаний</p>
+                        <p>Блокирует использование @all и @everyone</p>
+                        <p>Предотвращает спам-уведомления всех участников чата</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🚫 Инвайт-ссылки</div>
+                    <div class="card-content">
+                        <p>Блокировка пригласительных ссылок</p>
+                        <p>Автоматически удаляет ссылки-приглашения в другие группы и каналы</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            Распознаёт все форматы Telegram пригласительных ссылок
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🧠 Байесовский фильтр</div>
+                    <div class="card-content">
+                        <p>Спам-фильтр на основе машинного обучения</p>
+                        <p>Анализирует содержание сообщений и определяет вероятность спама</p>
+                        <p><strong>Порог чувствительности:</strong> 50-90%</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            Обучается на основе действий модераторов
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🛡️ VirusTotal<span class="premium-badge">💎 ПРЕМИУМ</span></div>
+                    <div class="card-content">
+                        <p>Автоматическая проверка ссылок и файлов через VirusTotal API</p>
+                        <p><strong>Проверяет:</strong></p>
+                        <p>🔗 Все ссылки в сообщениях</p>
+                        <p>📁 Загруженные файлы</p>
+                        <div class="warning-block" style="margin-top: 1rem;">
+                            При обнаружении угрозы — автоматическое удаление и предупреждение
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🔍 Дополнительные проверки</div>
+                    <div class="card-content">
+                        <p>📅 <strong>Возраст аккаунта</strong> — минимум 3 дня</p>
+                        <p>🖼 <strong>Аватарка</strong> — требование наличия фото профиля</p>
+                        <p>🤖 <strong>Бан ботов</strong> — автоматический бан при вступлении</p>
+                        <p>🎭 <strong>Маскировка</strong> — блокировка подозрительных символов</p>
+                        <p>📤 <strong>Форварды</strong> — ограничение пересылок от новых пользователей</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Настройки -->
+        <section class="category-section" id="settings">
+            <div class="category-header">
+                <div class="category-icon">⚙️</div>
+                <h1 class="category-title">Настройки</h1>
+            </div>
+
+            <div class="info-block">
+                Гибкая настройка работы бота. Доступ через <span class="command">/start</span> → ⚙️ Настройки
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-title">⚠️ Система предупреждений</div>
+                    <div class="card-content">
+                        <p>Включение/выключение системы предупреждений (варнов)</p>
+                        <p><strong>После N:</strong> автоматический мут после указанного количества предупреждений (1/2/3/5/10)</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            При достижении лимита — автоматический бан
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🤖 Политика ботов</div>
+                    <div class="card-content">
+                        <p><strong>Бан ботов:</strong> автоматический бан всех ботов при попытке добавления в группу</p>
+                        <p><strong>Команды ботов:</strong> блокировка команд других ботов</p>
+                        <p><strong>Команды = спам:</strong> расценивать команды других ботов как спам</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📝 Логи и репорты</div>
+                    <div class="card-content">
+                        <p><strong>Логи:</strong> ведение логов всех действий модераторов</p>
+                        <p><strong>Репорты:</strong> приём и обработка жалоб от пользователей</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            Логи доступны через <span class="command">модер лог</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🧹 Очистка чата</div>
+                    <div class="card-content">
+                        <p>Кнопка для массовой очистки сообщений</p>
+                        <p>Удаляет все сообщения за указанный период (обычно час)</p>
+                        <div class="warning-block" style="margin-top: 1rem;">
+                            ⚠️ Необратимое действие, требует подтверждения
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🎯 Уровень агрессивности</div>
+                    <div class="card-content">
+                        <p>Комплексная настройка всех параметров защиты одним кликом</p>
+                        <p><strong>0 — Мягкий:</strong> минимальные ограничения, основные фильтры выключены</p>
+                        <p><strong>1 — Средний:</strong> стандартная защита, базовые фильтры включены</p>
+                        <p><strong>2 — Строгий:</strong> усиленная модерация, большинство фильтров активны</p>
+                        <p><strong>3 — Параноик:</strong> максимальная защита, все фильтры на максимуме</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🔧 Дополнительные параметры</div>
+                    <div class="card-content">
+                        <p><strong>Капча подозр:</strong> капча для подозрительных аккаунтов</p>
+                        <p><strong>Повторы:</strong> блокировка повторяющихся сообщений</p>
+                        <p><strong>@all:</strong> блокировка массовых упоминаний</p>
+                        <p><strong>Форварды:</strong> ограничение пересланных сообщений</p>
+                        <p><strong>Маскировка:</strong> блокировка подозрительных символов</p>
+                        <p><strong>Автобан спам:</strong> немедленный бан за спам</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">👋 Приветствие новичков</div>
+                    <div class="card-content">
+                        <p>Автоматическое приветствие новых участников</p>
+                        <p>Настраиваемый текст с использованием переменных</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            Переменная <span class="command">{username}</span> заменяется на имя пользователя
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🚪 Прощание</div>
+                    <div class="card-content">
+                        <p>Автоматическое сообщение при выходе участника</p>
+                        <p>Настраиваемый текст прощания</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🏷️ Теги модераторов</div>
+                    <div class="card-content">
+                        <p>Отображение подписи модератора при выполнении действий</p>
+                        <p>Показывает, кто именно выдал предупреждение, мут или бан</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">👁️ Отслеживание онлайна</div>
+                    <div class="card-content">
+                        <p>Мониторинг активности модераторов</p>
+                        <p>Отображает, когда модератор был онлайн последний раз</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Премиум -->
+        <section class="category-section" id="premium">
+            <div class="category-header">
+                <div class="category-icon">💎</div>
+                <h1 class="category-title">Премиум функции</h1>
+            </div>
+
+            <div class="info-block">
+                Расширенные возможности модерации доступны по подписке через Telegram Stars
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-title">💳 Тарифы</div>
+                    <div class="card-content">
+                        <p><strong>Личный премиум:</strong> 10 ⭐ / 30 дней</p>
+                        <p>Премиум-функции для одного пользователя в любых чатах</p>
+                        <p style="margin-top: 1rem;"><strong>Групповой премиум:</strong> 5 ⭐ / 30 дней</p>
+                        <p>Премиум-функции для всей группы</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            Оплата через встроенные платежи Telegram Stars
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">👥 Белый список</div>
+                    <div class="card-content">
+                        <p>Добавление пользователей, которые игнорируются модерацией</p>
+                        <p>Полное освобождение от всех фильтров и ограничений</p>
+                        <p><strong>Управление:</strong></p>
+                        <p>• Добавление по ID</p>
+                        <p>• Удаление по ID</p>
+                        <p>• Просмотр списка</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">⛔ Чёрный список слов</div>
+                    <div class="card-content">
+                        <p>Настраиваемый список запрещённых слов</p>
+                        <p>Автоматическое удаление сообщений с указанными словами</p>
+                        <p><strong>Функции:</strong></p>
+                        <p>• Добавление слов</p>
+                        <p>• Удаление слов</p>
+                        <p>• Просмотр списка</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            Работает независимо от встроенного фильтра мата
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🌙 Ночной режим</div>
+                    <div class="card-content">
+                        <p>Автоматическая модерация в указанное время</p>
+                        <p><strong>Настройки:</strong></p>
+                        <p>⏰ Начало — час начала (0-23)</p>
+                        <p>⏰ Конец — час окончания (0-23)</p>
+                        <p>⚡ Действие — Мут / Бан / Предупреждение</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            Автоматически применяет выбранное действие ко всем сообщениям в ночное время
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📋 Автопостинг правил</div>
+                    <div class="card-content">
+                        <p>Ежедневная автоматическая отправка правил чата</p>
+                        <p><strong>Настройки:</strong></p>
+                        <p>• Включение/выключение</p>
+                        <p>• Установка времени (ЧЧ:ММ)</p>
+                        <p>• Редактирование текста правил</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            Помогает новым участникам быстро ознакомиться с правилами
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🏆 Топ нарушителей</div>
+                    <div class="card-content">
+                        <p>Статистика самых активных нарушителей</p>
+                        <p>Показывает пользователей с наибольшим количеством:</p>
+                        <p>• Предупреждений</p>
+                        <p>• Мутов</p>
+                        <p>• Банов</p>
+                        <p>• Удалённых сообщений</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📈 Расширенная статистика</div>
+                    <div class="card-content">
+                        <p>Подробная статистика активности чата</p>
+                        <p><strong>Включает:</strong></p>
+                        <p>• Топ-5 активных пользователей</p>
+                        <p>• Топ-5 модераторов</p>
+                        <p>• График активности по часам</p>
+                        <p>• Статистика нарушений по типам</p>
+                        <p>• Эффективность модерации</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🛡️ VirusTotal</div>
+                    <div class="card-content">
+                        <p>Интеграция с VirusTotal для проверки безопасности</p>
+                        <p><strong>Возможности:</strong></p>
+                        <p>🔗 Автоматическая проверка всех ссылок</p>
+                        <p>📁 Автоматическая проверка файлов</p>
+                        <p>🔍 Ручная проверка через <span class="command">/scan</span></p>
+                        <div class="warning-block" style="margin-top: 1rem;">
+                            При обнаружении угрозы — автоматическое удаление и уведомление модераторов
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📊 Экспорт логов</div>
+                    <div class="card-content">
+                        <p>Выгрузка логов модерации в формате CSV</p>
+                        <p>Команда: <span class="command">/export_stats [N дней | all]</span></p>
+                        <p><strong>Содержит:</strong></p>
+                        <p>• Все действия модераторов</p>
+                        <p>• Временные метки</p>
+                        <p>• Детали нарушений</p>
+                        <p>• Информацию о пользователях</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🧹 Расширенная очистка</div>
+                    <div class="card-content">
+                        <p>Увеличенный лимит массовой очистки чата</p>
+                        <p><strong>Обычные пользователи:</strong> до 100 сообщений</p>
+                        <p><strong>Премиум:</strong> до 1000 сообщений</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            Используйте <span class="command">!пург N</span> для очистки
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Удалена карточка "🎁 Подарочный премиум" -->
+            </div>
+        </section>
+
+        <!-- Статистика -->
+        <section class="category-section" id="stats">
+            <div class="category-header">
+                <div class="category-icon">📊</div>
+                <h1 class="category-title">Статистика и логи</h1>
+            </div>
+
+            <div class="info-block">
+                Отслеживание активности чата и действий модераторов. Доступ через <span class="command">/start</span> → 📊 Статистика
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-title">📅 Периоды статистики</div>
+                    <div class="card-content">
+                        <p><span class="button-demo">📅 День</span> — статистика за последние 24 часа</p>
+                        <p><span class="button-demo">📆 Неделя</span> — статистика за последние 7 дней</p>
+                        <p><span class="button-demo">📅 Месяц</span> — статистика за последние 30 дней</p>
+                        <p><span class="button-demo">🔄 Обновить</span> — обновить данные</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📈 Базовая статистика</div>
+                    <div class="card-content">
+                        <p><strong>Отображает:</strong></p>
+                        <p>• Количество сообщений</p>
+                        <p>• Количество новых участников</p>
+                        <p>• Количество вышедших участников</p>
+                        <p>• Количество модерационных действий</p>
+                        <p>• Количество предупреждений</p>
+                        <p>• Количество мутов и банов</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🏆 Топ нарушителей<span class="premium-badge">💎 ПРЕМИУМ</span></div>
+                    <div class="card-content">
+                        <p>Рейтинг пользователей с наибольшим количеством нарушений</p>
+                        <p><strong>Показывает:</strong></p>
+                        <p>• Имя пользователя</p>
+                        <p>• Количество предупреждений</p>
+                        <p>• Количество мутов</p>
+                        <p>• Количество банов</p>
+                        <p>• Общий счёт нарушений</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📈 Расширенная статистика<span class="premium-badge">💎 ПРЕМИУМ</span></div>
+                    <div class="card-content">
+                        <p>Детальная аналитика активности чата</p>
+                        <p><strong>Включает:</strong></p>
+                        <p>• Топ-5 активных пользователей</p>
+                        <p>• Топ-5 активных модераторов</p>
+                        <p>• Статистика по типам нарушений</p>
+                        <p>• График активности по часам</p>
+                        <p>• Эффективность модерации</p>
+                        <p>• Средняя скорость реакции модераторов</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📋 Логи модераторов</div>
+                    <div class="card-content">
+                        <p>Просмотр действий модераторов через кнопки или команды</p>
+                        <p><span class="command">модер лог</span> — последние действия</p>
+                        <p><span class="command">модер лог от @username</span> — логи конкретного модератора</p>
+                        <p><span class="command">твой модер лог</span> + @username — логи по пользователю</p>
+                        <p><span class="command">мой модер лог</span> — ваши действия</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📮 Репорты (жалобы)</div>
+                    <div class="card-content">
+                        <p>Просмотр нерассмотренных жалоб от пользователей</p>
+                        <p>Доступ через кнопку <span class="button-demo">📮 Репорты</span></p>
+                        <p><strong>Отображает:</strong></p>
+                        <p>• Кто пожаловался</p>
+                        <p>• На кого жалоба</p>
+                        <p>• Причина жалобы</p>
+                        <p>• Ссылка на сообщение</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📊 Экспорт данных<span class="premium-badge">💎 ПРЕМИУМ</span></div>
+                    <div class="card-content">
+                        <p>Выгрузка полных логов в формате CSV</p>
+                        <p>Команда: <span class="command">/export_stats [N дней | all]</span></p>
+                        <p><strong>Примеры:</strong></p>
+                        <p><span class="command">/export_stats 7</span> — за последние 7 дней</p>
+                        <p><span class="command">/export_stats all</span> — все логи</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            CSV файл содержит все данные для анализа в Excel или Google Sheets
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Автомодерация -->
+        <section class="category-section" id="moderation">
+            <div class="category-header">
+                <div class="category-icon">🛡️</div>
+                <h1 class="category-title">Автоматическая модерация</h1>
+            </div>
+
+            <div class="info-block">
+                Бот автоматически проверяет сообщения и действия пользователей по множеству параметров
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-title">1. Антиспам/Антифлуд</div>
+                    <div class="card-content">
+                        <p>Проверка превышения лимита сообщений в минуту</p>
+                        <p><strong>Действие:</strong> автоматический мут при превышении порога</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">2. Капча для новичков</div>
+                    <div class="card-content">
+                        <p>Новые участники должны пройти капчу для допуска в чат</p>
+                        <p><strong>Типы:</strong> кнопка "Я не робот" или математический пример</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">3. Бан ботов</div>
+                    <div class="card-content">
+                        <p>Автоматический бан ботов при попытке добавления в группу</p>
+                        <p><strong>Действие:</strong> немедленный кик или бан</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">4. Возраст аккаунта</div>
+                    <div class="card-content">
+                        <p>Проверка возраста аккаунта Telegram</p>
+                        <p><strong>Минимум:</strong> 3 дня (если доступно через API)</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">5. Без аватарки</div>
+                    <div class="card-content">
+                        <p>Блокировка пользователей без фото профиля</p>
+                        <p><strong>Действие:</strong> кик или предупреждение</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">6. Чёрный список (пользователи)</div>
+                    <div class="card-content">
+                        <p>Автоматический бан забаненных пользователей при попытке вступления</p>
+                        <p>Работает как глобальный или локальный чёрный список</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">7. Чёрный список (слова)<span class="premium-badge">💎</span></div>
+                    <div class="card-content">
+                        <p>Удаление сообщений с запрещёнными словами</p>
+                        <p>Настраиваемый список запрещённых слов и фраз</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">8. Повторы</div>
+                    <div class="card-content">
+                        <p>Мут за повтор одинаковых сообщений</p>
+                        <p>Определяет копипасту и спам одинаковых текстов</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">9. Упоминания (@all)</div>
+                    <div class="card-content">
+                        <p>Блокировка массовых упоминаний</p>
+                        <p>Предотвращает спам-уведомления через @all и @everyone</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">10. Инвайт-ссылки</div>
+                    <div class="card-content">
+                        <p>Блокировка пригласительных ссылок</p>
+                        <p>Автоматическое удаление ссылок-приглашений в другие чаты</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">11. Внешние ссылки</div>
+                    <div class="card-content">
+                        <p>Контроль внешних ссылок в сообщениях</p>
+                        <p><strong>Действия:</strong> удаление, предупреждение или мут</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">12. Маскировка</div>
+                    <div class="card-content">
+                        <p>Блокировка подозрительных символов и unicode</p>
+                        <p>Определяет попытки обхода фильтров через специальные символы</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">13. Мат</div>
+                    <div class="card-content">
+                        <p>Автоматическое удаление или замена нецензурной лексики</p>
+                        <p><strong>Режимы:</strong> замена на *** или полное удаление</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">14. Форварды</div>
+                    <div class="card-content">
+                        <p>Блокировка пересланных сообщений от новых пользователей</p>
+                        <p>Предотвращает спам через форвард-цепочки</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">15. Команды ботов</div>
+                    <div class="card-content">
+                        <p>Блокировка команд других ботов</p>
+                        <p>Опция расценивать команды как спам</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">16. Байесовский фильтр</div>
+                    <div class="card-content">
+                        <p>Спам-фильтр на основе машинного обучения</p>
+                        <p>Анализирует содержание и определяет вероятность спама</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">17. VirusTotal<span class="premium-badge">💎 ПРЕМИУМ</span></div>
+                    <div class="card-content">
+                        <p>Проверка ссылок и файлов через VirusTotal API</p>
+                        <p>Автоматическое удаление при обнаружении угрозы</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">18. Триггеры</div>
+                    <div class="card-content">
+                        <p>Настраиваемые автоматические реакции</p>
+                        <p>Создание собственных правил модерации</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">19. Ночной режим<span class="premium-badge">💎 ПРЕМИУМ</span></div>
+                    <div class="card-content">
+                        <p>Автоматические действия в указанное время</p>
+                        <p>Мут, бан или предупреждение за любые сообщения в ночное время</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">20. Автокик по exit</div>
+                    <div class="card-content">
+                        <p>Бан/кик при частых выходах и заходах</p>
+                        <p>Предотвращает спам через вход/выход из чата</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ранги и права -->
+        <section class="category-section" id="ranks">
+            <div class="category-header">
+                <div class="category-icon">👑</div>
+                <h1 class="category-title">Ранги и права</h1>
+            </div>
+
+            <div class="info-block">
+                Иерархическая система рангов от 0 до 5 с различными уровнями доступа
+            </div>
+
+            <div class="cards-grid">
+                <div class="card" style="grid-column: 1 / -1;">
+                    <div class="card-title">Система рангов</div>
+                    <div class="card-content">
+                        <div class="rank-badge">
+                            <div class="rank-number">0</div>
+                            <div class="rank-info">
+                                <div class="rank-title">Участник</div>
+                                <div class="rank-description">Обычный пользователь без прав модерации</div>
+                            </div>
+                        </div>
+
+                        <div class="rank-badge" style="border-color: var(--accent-green);">
+                            <div class="rank-number" style="color: var(--accent-green);">1</div>
+                            <div class="rank-info">
+                                <div class="rank-title">Младший модератор</div>
+                                <div class="rank-description">Может выдавать предупреждения (варны), снимать предупреждения</div>
+                            </div>
+                        </div>
+
+                        <div class="rank-badge" style="border-color: var(--accent-cyan);">
+                            <div class="rank-number" style="color: var(--accent-cyan);">2</div>
+                            <div class="rank-info">
+                                <div class="rank-title">Старший модератор</div>
+                                <div class="rank-description">Может выдавать муты, снимать муты, все права ранга 1</div>
+                            </div>
+                        </div>
+
+                        <div class="rank-badge" style="border-color: var(--accent-orange);">
+                            <div class="rank-number" style="color: var(--accent-orange);">3</div>
+                            <div class="rank-info">
+                                <div class="rank-title">Младший администратор</div>
+                                <div class="rank-description">Может банить, управлять триггерами, завещаниями, все права рангов 1-2</div>
+                            </div>
+                        </div>
+
+                        <div class="rank-badge" style="border-color: var(--accent-purple);">
+                            <div class="rank-number" style="color: var(--accent-purple);">4</div>
+                            <div class="rank-info">
+                                <div class="rank-title">Старший администратор</div>
+                                <div class="rank-description">Может кикать неактивных, управлять модераторами, все права рангов 1-3</div>
+                            </div>
+                        </div>
+
+                        <div class="rank-badge" style="border-color: var(--accent-red);">
+                            <div class="rank-number" style="color: var(--accent-red);">5</div>
+                            <div class="rank-info">
+                                <div class="rank-title">Создатель</div>
+                                <div class="rank-description">Полный доступ ко всем командам, передача прав, назначение любого ранга, снятие всех модераторов</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Назначение рангов</div>
+                    <div class="card-content">
+                        <p><span class="command">!модер</span> — назначить ранг 1</p>
+                        <p><span class="command">!модер N</span> — назначить ранг N</p>
+                        <p><span class="command">!!</span> — ранг 2</p>
+                        <p><span class="command">!!!</span> — ранг 3</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            Количество восклицательных знаков соответствует рангу
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Повышение и понижение</div>
+                    <div class="card-content">
+                        <p><span class="command">повысить</span> + @username — повысить на 1 ранг</p>
+                        <p><span class="command">понизить</span> + @username — понизить на 1 ранг</p>
+                        <p><span class="command">снять</span> + @username — снять с должности (ранг 0)</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Права по рангам</div>
+                    <div class="card-content">
+                        <p><strong>Ранг 1:</strong> warn, unwarn</p>
+                        <p><strong>Ранг 2:</strong> + mute, unmute, проверка мутов</p>
+                        <p><strong>Ранг 3:</strong> + ban, unban, amnesty, триггеры</p>
+                        <p><strong>Ранг 4:</strong> + kick (все варианты), управление модераторами</p>
+                        <p><strong>Ранг 5:</strong> + снятие всех модераторов, передача прав</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Настройка доступа</div>
+                    <div class="card-content">
+                        <p>Команда: <span class="command">дк &lt;команда&gt; &lt;ранг&gt;</span></p>
+                        <p>Устанавливает минимальный ранг для выполнения команды</p>
+                        <div class="info-block" style="margin-top: 1rem;">
+                            <strong>Пример:</strong> <span class="command">дк бан 4</span><br>
+                            Теперь банить могут только администраторы ранга 4+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Передача прав</div>
+                    <div class="card-content">
+                        <p><span class="command">!передать создателя</span> — передать ранг 5</p>
+                        <p><span class="command">восстановить создателя</span> — восстановить свой ранг 5</p>
+                        <div class="warning-block" style="margin-top: 1rem;">
+                            ⚠️ Доступно только владельцу чата Telegram
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Отставка</div>
+                    <div class="card-content">
+                        <p><span class="command">!снимаю полномочия</span> — добровольная отставка</p>
+                        <p><span class="command">!ухожу в отставку</span> — альтернативная команда</p>
+                        <p>Ваш ранг будет установлен в 0</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="no-results" id="noResults" style="display: none;">
+            <div class="no-results-icon">🔍</div>
+            <h2>Ничего не найдено</h2>
+            <p>Попробуйте изменить поисковый запрос</p>
+        </div>
+
+    </main>
+
+    <button class="scroll-top" id="scrollTop">↑</button>
+
+    <div class="copy-notification" id="copyNotification">
+        ✓ Скопировано в буфер обмена
     </div>
-    <div id="search-count"></div>
-  </div>
-</div>
 
-<div class="layout">
-  <nav class="toc" id="toc">
-    <div class="toc-title">Оглавление</div>
-    <a href="#general">🔧 Общие команды</a>
-    <a href="#delete">🗑️ Удаление сообщений</a>
-    <a href="#warns">⚠️ Предупреждения</a>
-    <a href="#warns-config">⚙️ Настройка варнов</a>
-    <a href="#mutes">🔇 Муты</a>
-    <a href="#bans">⛔ Баны</a>
-    <a href="#kicks">👢 Кики</a>
-    <a href="#ranks">👑 Ранги модераторов</a>
-    <a href="#will">📜 Завещание</a>
-    <a href="#chat-config">🛠️ Настройка чата</a>
-    <a href="#triggers">🎯 Триггеры</a>
-    <a href="#dk">🔐 Ограничения (ДК)</a>
-    <a href="#premium">⭐ Премиум</a>
-  </nav>
-
-  <main id="main">
-
-    <section class="category cat-blue" id="general">
-      <h2><span class="icon">🔧</span> Общие команды</h2>
-      <p class="cat-desc">Базовые команды, доступные всем участникам чата.</p>
-      <div class="cards">
-
-        <div class="command-card" data-search="/start запускает открывает главное меню инлайн кнопками все">
-          <div class="command-header">
-            <span class="command-name">/start</span>
-            <span class="command-rank rank-all">Все</span>
-          </div>
-          <div class="command-description">Открывает главное меню с инлайн-кнопками.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>/start</code></div>
-        </div>
-
-        <div class="command-card" data-search="/help справка краткая помощь все">
-          <div class="command-header">
-            <span class="command-name">/help</span>
-            <span class="command-rank rank-all">Все</span>
-          </div>
-          <div class="command-description">Показывает краткую справку по командам бота.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>/help</code></div>
-        </div>
-
-        <div class="command-card" data-search="/report жалоба отправить на нарушителя ответом текст с новой строки все">
-          <div class="command-header">
-            <span class="command-name">/report</span>
-            <span class="command-rank rank-all">Все</span>
-          </div>
-          <div class="command-description">Отправить жалобу на нарушителя. Используется ответом на сообщение, текст жалобы — с новой строки.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>/report
-Спам от этого пользователя</code></div>
-        </div>
-
-        <div class="command-card" data-search="/clear очистить сообщения последний час только админ">
-          <div class="command-header">
-            <span class="command-name">/clear</span>
-            <span class="command-rank rank-mod">Админы</span>
-          </div>
-          <div class="command-description">Очищает сообщения за последний час. Доступно только администраторам.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>/clear</code></div>
-        </div>
-
-        <div class="command-card" data-search="/markspam отметить как спам обучение байесовского фильтра ответом премиум админы">
-          <div class="command-header">
-            <span class="command-name">/markspam</span>
-            <span class="command-rank rank-2">Премиум + админы</span>
-          </div>
-          <div class="command-description">Отмечает сообщение как спам, обучая байесовский фильтр. Используется ответом на сообщение.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>/markspam</code></div>
-        </div>
-
-        <div class="command-card" data-search="/markham отметить как хорошее обучение байесовского фильтра ответом премиум админы">
-          <div class="command-header">
-            <span class="command-name">/markham</span>
-            <span class="command-rank rank-2">Премиум + админы</span>
-          </div>
-          <div class="command-description">Отмечает сообщение как «хорошее», обучая байесовский фильтр. Используется ответом на сообщение.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>/markham</code></div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="category cat-orange" id="delete">
-      <h2><span class="icon">🗑️</span> Удаление сообщений</h2>
-      <p class="cat-desc">Массовая и точечная очистка чата от нежелательных сообщений.</p>
-      <div class="cards">
-
-        <div class="command-card" data-search="-смс удаляет указанное сообщение вместе с вашим модер синоним">
-          <div class="command-header">
-            <span class="command-name">-Смс</span>
-            <span class="command-synonyms">-смс</span>
-            <span class="command-rank rank-mod">Модер+</span>
-          </div>
-          <div class="command-description">Удаляет указанное сообщение (используется ответом), вместе с вашим сообщением-командой.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>-Смс</code></div>
-        </div>
-
-        <div class="command-card" data-search="-смс 50 удаляет 50 сообщений написанных выше команды модер">
-          <div class="command-header">
-            <span class="command-name">-Смс 50</span>
-            <span class="command-rank rank-mod">Модер+</span>
-          </div>
-          <div class="command-description">Удаляет 50 сообщений, написанных выше команды.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>-Смс 50</code></div>
-        </div>
-
-        <div class="command-card" data-search="-смс 50 тихо удаляет без уведомления модер">
-          <div class="command-header">
-            <span class="command-name">-Смс 50 тихо</span>
-            <span class="command-rank rank-mod">Модер+</span>
-          </div>
-          <div class="command-description">Удаляет 50 сообщений без уведомления в чате.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>-Смс 50 тихо</code></div>
-        </div>
-
-        <div class="command-card" data-search="!пург 30 удаляет 30 сообщений ниже отмеченного ответом модер">
-          <div class="command-header">
-            <span class="command-name">!Пург 30</span>
-            <span class="command-rank rank-mod">Модер+</span>
-          </div>
-          <div class="command-description">Удаляет 30 сообщений ниже отмеченного (используется ответом на сообщение).</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>!Пург 30</code></div>
-        </div>
-
-        <div class="command-card" data-search="!пург удаляет все сообщения ниже отмеченного модер">
-          <div class="command-header">
-            <span class="command-name">!Пург</span>
-            <span class="command-rank rank-mod">Модер+</span>
-          </div>
-          <div class="command-description">Удаляет все сообщения ниже отмеченного.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>!Пург</code></div>
-        </div>
-
-        <div class="command-card" data-search="!пург тихо удаляет все сообщения ниже отмеченного без уведомления модер">
-          <div class="command-header">
-            <span class="command-name">!Пург тихо</span>
-            <span class="command-rank rank-mod">Модер+</span>
-          </div>
-          <div class="command-description">Удаляет все сообщения ниже отмеченного без уведомления.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>!Пург тихо</code></div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="category cat-blue" id="warns">
-      <h2><span class="icon">⚠️</span> Предупреждения (варны)</h2>
-      <p class="cat-desc">Система накопительных предупреждений с автоматическим баном по лимиту.</p>
-      <div class="cards">
-
-        <div class="command-card" data-search="варн @user пред предупреждение /warn !warn !пред выдать причина новой строки модер">
-          <div class="command-header">
-            <span class="command-name">Варн @user</span>
-            <span class="command-synonyms">пред, предупреждение, /warn, !warn, !пред</span>
-            <span class="command-rank rank-mod">Модер+</span>
-          </div>
-          <div class="command-description">Выдаёт предупреждение пользователю. Причина указывается с новой строки.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Варн @username
-Флуд в чате</code></div>
-        </div>
-
-        <div class="command-card" data-search="варны @user список текущих предупреждений все">
-          <div class="command-header">
-            <span class="command-name">Варны @user</span>
-            <span class="command-rank rank-all">Все</span>
-          </div>
-          <div class="command-description">Показывает список текущих предупреждений пользователя.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Варны @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="мои варны мои преды список ваших предупреждений все">
-          <div class="command-header">
-            <span class="command-name">Мои варны</span>
-            <span class="command-synonyms">мои преды</span>
-            <span class="command-rank rank-all">Все</span>
-          </div>
-          <div class="command-description">Показывает список ваших собственных предупреждений.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Мои варны</code></div>
-        </div>
-
-        <div class="command-card" data-search="варнлист список последних предупреждений чата модер">
-          <div class="command-header">
-            <span class="command-name">Варнлист</span>
-            <span class="command-rank rank-mod">Модер+</span>
-          </div>
-          <div class="command-description">Показывает список последних предупреждений, выданных в чате.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Варнлист</code></div>
-        </div>
-
-        <div class="command-card" data-search="-варн @user снять последнее выданное предупреждение модер">
-          <div class="command-header">
-            <span class="command-name">-Варн @user</span>
-            <span class="command-rank rank-mod">Модер+</span>
-          </div>
-          <div class="command-description">Снимает последнее выданное предупреждение.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>-Варн @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="снять варны 3 @user определенное число предупреждений модер">
-          <div class="command-header">
-            <span class="command-name">Снять варны 3 @user</span>
-            <span class="command-rank rank-mod">Модер+</span>
-          </div>
-          <div class="command-description">Снимает указанное число предупреждений с пользователя.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Снять варны 3 @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="снять варн номер 2 @user определённое предупреждение модер">
-          <div class="command-header">
-            <span class="command-name">Снять варн номер 2 @user</span>
-            <span class="command-rank rank-mod">Модер+</span>
-          </div>
-          <div class="command-description">Снимает конкретное предупреждение с пользователя по номеру.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Снять варн номер 2 @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="снять все варны @user все предупреждения модер">
-          <div class="command-header">
-            <span class="command-name">Снять все варны @user</span>
-            <span class="command-rank rank-mod">Модер+</span>
-          </div>
-          <div class="command-description">Снимает все предупреждения с пользователя.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Снять все варны @username</code></div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="category cat-orange" id="warns-config">
-      <h2><span class="icon">⚙️</span> Настройка варнов</h2>
-      <p class="cat-desc">Тонкая настройка лимитов и сроков системы предупреждений.</p>
-      <div class="cards">
-
-        <div class="command-card" data-search="варны лимит 5 устанавливает число предупреждений до бана по умолчанию 3 ранг 4">
-          <div class="command-header">
-            <span class="command-name">Варны лимит 5</span>
-            <span class="command-rank rank-4">Ранг 4+</span>
-          </div>
-          <div class="command-description">Устанавливает число предупреждений до автоматического бана (по умолчанию — 3).</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Варны лимит 5</code></div>
-        </div>
-
-        <div class="command-card" data-search="варны чс 7д устанавливает срок бана по достижению лимита ранг 4">
-          <div class="command-header">
-            <span class="command-name">Варны чс 7д</span>
-            <span class="command-rank rank-4">Ранг 4+</span>
-          </div>
-          <div class="command-description">Устанавливает срок бана, применяемого по достижении лимита предупреждений.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Варны чс 7д</code></div>
-        </div>
-
-        <div class="command-card" data-search="варны период 30д устанавливает срок хранения предупреждения по умолчанию 30 дней ранг 4">
-          <div class="command-header">
-            <span class="command-name">Варны период 30д</span>
-            <span class="command-rank rank-4">Ранг 4+</span>
-          </div>
-          <div class="command-description">Устанавливает срок хранения предупреждения до автоматического снятия (по умолчанию — 30 дней).</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Варны период 30д</code></div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="category cat-blue" id="mutes">
-      <h2><span class="icon">🔇</span> Муты</h2>
-      <p class="cat-desc">Временное или постоянное ограничение на отправку сообщений.</p>
-      <div class="cards">
-
-        <div class="command-card" data-search="мут @user заткнуть mute запрещает отправлять сообщения по умолчанию 1 неделя модер">
-          <div class="command-header">
-            <span class="command-name">Мут @user</span>
-            <span class="command-synonyms">заткнуть, mute</span>
-            <span class="command-rank rank-mod">Модер+</span>
-          </div>
-          <div class="command-description">Запрещает пользователю отправлять сообщения (по умолчанию — на 1 неделю).</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Мут @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="мут 1ч @user mute 1h на указанный срок модер">
-          <div class="command-header">
-            <span class="command-name">Мут 1ч @user</span>
-            <span class="command-synonyms">mute 1h</span>
-            <span class="command-rank rank-mod">Модер+</span>
-          </div>
-          <div class="command-description">Выдаёт мут на указанный срок.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Мут 1ч @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="мут @user причина с новой строки модер">
-          <div class="command-header">
-            <span class="command-name">Мут @user + причина</span>
-            <span class="command-rank rank-mod">Модер+</span>
-          </div>
-          <div class="command-description">Выдаёт мут с указанием причины. Причина пишется с новой строки.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Мут @username
-Оскорбления участников</code></div>
-        </div>
-
-        <div class="command-card" data-search="-мут @user снять мут говори unmute размут снимает модер">
-          <div class="command-header">
-            <span class="command-name">-Мут @user</span>
-            <span class="command-synonyms">снять мут, говори, unmute, размут</span>
-            <span class="command-rank rank-mod">Модер+</span>
-          </div>
-          <div class="command-description">Снимает мут с пользователя.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>-Мут @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="муты список замученных пользователей модер">
-          <div class="command-header">
-            <span class="command-name">Муты</span>
-            <span class="command-rank rank-mod">Модер+</span>
-          </div>
-          <div class="command-description">Показывает список замученных пользователей в чате.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Муты</code></div>
-        </div>
-
-        <div class="command-card" data-search="проверить мут @user проверяет заглушен ли пользователь все">
-          <div class="command-header">
-            <span class="command-name">Проверить мут @user</span>
-            <span class="command-rank rank-all">Все</span>
-          </div>
-          <div class="command-description">Проверяет, заглушён ли указанный пользователь.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Проверить мут @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="мут период 3д устанавливает срок хранения мута по умолчанию ранг 4">
-          <div class="command-header">
-            <span class="command-name">Мут период 3д</span>
-            <span class="command-rank rank-4">Ранг 4+</span>
-          </div>
-          <div class="command-description">Устанавливает срок мута по умолчанию, если срок не указан явно.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Мут период 3д</code></div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="category cat-orange" id="bans">
-      <h2><span class="icon">⛔</span> Баны</h2>
-      <p class="cat-desc">Полная блокировка доступа участника к чату.</p>
-      <div class="cards">
-
-        <div class="command-card" data-search="бан @user чс !ban !permban блокирует пользователя навсегда ранг 3">
-          <div class="command-header">
-            <span class="command-name">Бан @user</span>
-            <span class="command-synonyms">чс, !ban, !permban</span>
-            <span class="command-rank rank-3">Ранг 3+</span>
-          </div>
-          <div class="command-description">Блокирует пользователя навсегда.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Бан @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="бан 1мес @user чс 1мес на указанный срок ранг 3">
-          <div class="command-header">
-            <span class="command-name">Бан 1мес @user</span>
-            <span class="command-synonyms">чс 1мес</span>
-            <span class="command-rank rank-3">Ранг 3+</span>
-          </div>
-          <div class="command-description">Выдаёт бан на указанный срок.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Бан 1мес @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="бан @user причина с новой строки ранг 3">
-          <div class="command-header">
-            <span class="command-name">Бан @user + причина</span>
-            <span class="command-rank rank-3">Ранг 3+</span>
-          </div>
-          <div class="command-description">Выдаёт бан с указанием причины. Причина пишется с новой строки.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Бан @username
-Реклама сторонних каналов</code></div>
-        </div>
-
-        <div class="command-card" data-search="разбан @user вернуть @user !unban снимает блокировку ранг 3">
-          <div class="command-header">
-            <span class="command-name">Разбан @user</span>
-            <span class="command-synonyms">Вернуть @user, !unban</span>
-            <span class="command-rank rank-3">Ранг 3+</span>
-          </div>
-          <div class="command-description">Снимает блокировку с пользователя.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Разбан @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="причина @user выводит причину бана и модератора все">
-          <div class="command-header">
-            <span class="command-name">Причина @user</span>
-            <span class="command-rank rank-all">Все</span>
-          </div>
-          <div class="command-description">Выводит причину бана и имя модератора, выдавшего его.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Причина @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="кик @user !kick исключает пользователя из чата ранг 2">
-          <div class="command-header">
-            <span class="command-name">Кик @user</span>
-            <span class="command-synonyms">!kick</span>
-            <span class="command-rank rank-2">Ранг 2+</span>
-          </div>
-          <div class="command-description">Исключает пользователя из чата (без постоянного бана).</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Кик @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="кик тихо @user без уведомления и с удалением сообщения ранг 2">
-          <div class="command-header">
-            <span class="command-name">Кик тихо @user</span>
-            <span class="command-rank rank-2">Ранг 2+</span>
-          </div>
-          <div class="command-description">Исключает пользователя без уведомления в чате, с удалением его сообщения.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Кик тихо @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="!амнистия снимает баны со всех участников чата ранг 4">
-          <div class="command-header">
-            <span class="command-name">!Амнистия</span>
-            <span class="command-rank rank-4">Ранг 4+</span>
-          </div>
-          <div class="command-description">Снимает баны со всех заблокированных участников чата.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>!Амнистия</code></div>
-        </div>
-
-        <div class="command-card" data-search="банлист список забаненных в чате ранг 1">
-          <div class="command-header">
-            <span class="command-name">Банлист</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Показывает список забаненных участников чата.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Банлист</code></div>
-        </div>
-
-        <div class="command-card" data-search="бан период 7д устанавливает срок бана по умолчанию ранг 4">
-          <div class="command-header">
-            <span class="command-name">Бан период 7д</span>
-            <span class="command-rank rank-4">Ранг 4+</span>
-          </div>
-          <div class="command-description">Устанавливает срок бана по умолчанию, если срок не указан явно.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Бан период 7д</code></div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="category cat-blue" id="kicks">
-      <h2><span class="icon">👢</span> Кики (исключение участников)</h2>
-      <p class="cat-desc">Массовое исключение по критериям активности и статусу аккаунта.</p>
-      <div class="cards">
-
-        <div class="command-card" data-search="кик неактив 2 месяца исключает неактивных за ранг 2">
-          <div class="command-header">
-            <span class="command-name">Кик неактив 2 месяца</span>
-            <span class="command-rank rank-2">Ранг 2+</span>
-          </div>
-          <div class="command-description">Исключает участников, неактивных на протяжении указанного срока.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Кик неактив 2 месяца</code></div>
-        </div>
-
-        <div class="command-card" data-search="кик неактив 10 исключает 10 самых неактивных участников ранг 2">
-          <div class="command-header">
-            <span class="command-name">Кик неактив 10</span>
-            <span class="command-rank rank-2">Ранг 2+</span>
-          </div>
-          <div class="command-description">Исключает 10 самых неактивных участников чата.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Кик неактив 10</code></div>
-        </div>
-
-        <div class="command-card" data-search="кик неактив 10 тихо тихое исключение неактивных ранг 2">
-          <div class="command-header">
-            <span class="command-name">Кик неактив 10 тихо</span>
-            <span class="command-rank rank-2">Ранг 2+</span>
-          </div>
-          <div class="command-description">Тихое исключение неактивных участников, без уведомлений в чате.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Кик неактив 10 тихо</code></div>
-        </div>
-
-        <div class="command-card" data-search="кик актив 5 минут исключает участников активных за последние ранг 2">
-          <div class="command-header">
-            <span class="command-name">Кик актив 5 минут</span>
-            <span class="command-rank rank-2">Ранг 2+</span>
-          </div>
-          <div class="command-description">Исключает участников, проявлявших активность в течение последних 5 минут.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Кик актив 5 минут</code></div>
-        </div>
-
-        <div class="command-card" data-search="кик новичков 1 час исключает новых участников вступивших за последний ранг 2">
-          <div class="command-header">
-            <span class="command-name">Кик новичков 1 час</span>
-            <span class="command-rank rank-2">Ранг 2+</span>
-          </div>
-          <div class="command-description">Исключает новых участников, вступивших в чат за последний указанный период.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Кик новичков 1 час</code></div>
-        </div>
-
-        <div class="command-card" data-search="кто удалён кто собака список удалённых аккаунтов ранг 1">
-          <div class="command-header">
-            <span class="command-name">Кто удалён</span>
-            <span class="command-synonyms">кто собака</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Показывает список удалённых аккаунтов в чате.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Кто удалён</code></div>
-        </div>
-
-        <div class="command-card" data-search="кик удалённых кик собак исключает удалённые аккаунты ранг 2">
-          <div class="command-header">
-            <span class="command-name">Кик удалённых</span>
-            <span class="command-synonyms">кик собак</span>
-            <span class="command-rank rank-2">Ранг 2+</span>
-          </div>
-          <div class="command-description">Исключает удалённые аккаунты из чата.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Кик удалённых</code></div>
-        </div>
-
-        <div class="command-card" data-search="кик молчунов 7 исключает тех кто не писал дней ранг 2">
-          <div class="command-header">
-            <span class="command-name">Кик молчунов 7</span>
-            <span class="command-rank rank-2">Ранг 2+</span>
-          </div>
-          <div class="command-description">Исключает участников, не писавших в чат более 7 дней.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Кик молчунов 7</code></div>
-        </div>
-
-        <div class="command-card" data-search="кик по смс 5 7д участники с менее 5 сообщений за 7 дней исключаются ранг 2">
-          <div class="command-header">
-            <span class="command-name">Кик по смс 5 7д</span>
-            <span class="command-rank rank-2">Ранг 2+</span>
-          </div>
-          <div class="command-description">Исключает участников, написавших менее 5 сообщений за указанный период (7 дней).</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Кик по смс 5 7д</code></div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="category cat-orange" id="ranks">
-      <h2><span class="icon">👑</span> Система рангов модераторов</h2>
-      <p class="cat-desc">Пять уровней доступа: от младшего модератора до создателя чата.</p>
-      <div class="cards">
-
-        <div class="command-card" data-search="+модер @user +админ !модер 1 ранг младший модератор ранг 4">
-          <div class="command-header">
-            <span class="command-name">+Модер @user</span>
-            <span class="command-synonyms">+админ, !модер</span>
-            <span class="command-rank rank-4">Ранг 4+</span>
-          </div>
-          <div class="command-description">Назначает 1-й ранг — младший модератор.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>+Модер @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="+модер 2 @user +админ 2 старший модератор ранг 4">
-          <div class="command-header">
-            <span class="command-name">+Модер 2 @user</span>
-            <span class="command-synonyms">+админ 2</span>
-            <span class="command-rank rank-4">Ранг 4+</span>
-          </div>
-          <div class="command-description">Назначает 2-й ранг — старший модератор.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>+Модер 2 @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="+модер 3 @user +админ 3 младший администратор ранг 4">
-          <div class="command-header">
-            <span class="command-name">+Модер 3 @user</span>
-            <span class="command-synonyms">+админ 3</span>
-            <span class="command-rank rank-4">Ранг 4+</span>
-          </div>
-          <div class="command-description">Назначает 3-й ранг — младший администратор.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>+Модер 3 @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="+модер 4 @user +админ 4 старший администратор ранг 4">
-          <div class="command-header">
-            <span class="command-name">+Модер 4 @user</span>
-            <span class="command-synonyms">+админ 4</span>
-            <span class="command-rank rank-4">Ранг 4+</span>
-          </div>
-          <div class="command-description">Назначает 4-й ранг — старший администратор.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>+Модер 4 @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="+модер 5 @user +админ 5 создатель ранг 5">
-          <div class="command-header">
-            <span class="command-name">+Модер 5 @user</span>
-            <span class="command-synonyms">+админ 5</span>
-            <span class="command-rank rank-5">Ранг 5</span>
-          </div>
-          <div class="command-description">Назначает 5-й ранг — создатель чата.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>+Модер 5 @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="повысить @user повышает на 1 ранг ранг 4">
-          <div class="command-header">
-            <span class="command-name">Повысить @user</span>
-            <span class="command-rank rank-4">Ранг 4+</span>
-          </div>
-          <div class="command-description">Повышает модератора на 1 ранг.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Повысить @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="понизить @user понижает на 1 ранг ранг 4">
-          <div class="command-header">
-            <span class="command-name">Понизить @user</span>
-            <span class="command-rank rank-4">Ранг 4+</span>
-          </div>
-          <div class="command-description">Понижает модератора на 1 ранг.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Понизить @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="снять @user разжаловать @user снять статус модератора ранг 4">
-          <div class="command-header">
-            <span class="command-name">Снять @user</span>
-            <span class="command-synonyms">Разжаловать @user</span>
-            <span class="command-rank rank-4">Ранг 4+</span>
-          </div>
-          <div class="command-description">Снимает статус модератора с пользователя.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Снять @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="снять вышедших снять статус со всех вышедших модераторов ранг 4">
-          <div class="command-header">
-            <span class="command-name">Снять вышедших</span>
-            <span class="command-rank rank-4">Ранг 4+</span>
-          </div>
-          <div class="command-description">Снимает статус со всех модераторов, покинувших чат.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Снять вышедших</code></div>
-        </div>
-
-        <div class="command-card" data-search="!снять всех снять статус со всех модераторов ранг 5">
-          <div class="command-header">
-            <span class="command-name">!Снять всех</span>
-            <span class="command-rank rank-5">Ранг 5</span>
-          </div>
-          <div class="command-description">Снимает статус со всех модераторов чата.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>!Снять всех</code></div>
-        </div>
-
-        <div class="command-card" data-search="!снимаю полномочия !ухожу в отставку снять свой статус модератора любой модер">
-          <div class="command-header">
-            <span class="command-name">!Снимаю полномочия</span>
-            <span class="command-synonyms">!ухожу в отставку</span>
-            <span class="command-rank rank-mod">Любой модер</span>
-          </div>
-          <div class="command-description">Снимает собственный статус модератора.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>!Снимаю полномочия</code></div>
-        </div>
-
-        <div class="command-card" data-search="кто админ !staff !админы список модераторов все">
-          <div class="command-header">
-            <span class="command-name">Кто админ</span>
-            <span class="command-synonyms">!staff, !админы</span>
-            <span class="command-rank rank-all">Все</span>
-          </div>
-          <div class="command-description">Показывает список модераторов чата.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Кто админ</code></div>
-        </div>
-
-        <div class="command-card" data-search="кто назначил @user !роль @user кто назначил указанного пользователя все">
-          <div class="command-header">
-            <span class="command-name">Кто назначил @user</span>
-            <span class="command-synonyms">!роль @user</span>
-            <span class="command-rank rank-all">Все</span>
-          </div>
-          <div class="command-description">Показывает, кто назначил указанного пользователя модератором.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Кто назначил @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="созвать модеров позвать админов позвать состав модерации ранг 1">
-          <div class="command-header">
-            <span class="command-name">Созвать модеров</span>
-            <span class="command-synonyms">позвать админов</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Призывает весь состав модерации в чат.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Созвать модеров</code></div>
-        </div>
-
-        <div class="command-card" data-search="модер лог список изменений рангов ранг 1">
-          <div class="command-header">
-            <span class="command-name">Модер лог</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Показывает список изменений рангов модераторов.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Модер лог</code></div>
-        </div>
-
-        <div class="command-card" data-search="мой модер лог список изменений вашего ранга ранг 1">
-          <div class="command-header">
-            <span class="command-name">Мой модер лог</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Показывает список изменений вашего собственного ранга.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Мой модер лог</code></div>
-        </div>
-
-        <div class="command-card" data-search="восстановить создателя восстановить права создателя 5 ранг ранг 5">
-          <div class="command-header">
-            <span class="command-name">Восстановить создателя</span>
-            <span class="command-rank rank-5">Ранг 5</span>
-          </div>
-          <div class="command-description">Восстанавливает права создателя (5-й ранг).</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Восстановить создателя</code></div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="category cat-blue" id="will">
-      <h2><span class="icon">📜</span> Завещание</h2>
-      <p class="cat-desc">Передача прав создателя на случай ухода из чата.</p>
-      <div class="cards">
-
-        <div class="command-card" data-search="+завещание @user оставить завещание на указанного пользователя все">
-          <div class="command-header">
-            <span class="command-name">+Завещание @user</span>
-            <span class="command-rank rank-all">Все</span>
-          </div>
-          <div class="command-description">Оставляет завещание на указанного пользователя.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>+Завещание @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="моё завещание информация о вашем завещании все">
-          <div class="command-header">
-            <span class="command-name">Моё завещание</span>
-            <span class="command-rank rank-all">Все</span>
-          </div>
-          <div class="command-description">Показывает информацию о вашем текущем завещании.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Моё завещание</code></div>
-        </div>
-
-        <div class="command-card" data-search="-завещание аннулировать завещание все">
-          <div class="command-header">
-            <span class="command-name">-Завещание</span>
-            <span class="command-rank rank-all">Все</span>
-          </div>
-          <div class="command-description">Аннулирует ваше завещание.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>-Завещание</code></div>
-        </div>
-
-        <div class="command-card" data-search="вступить в наследство @user от указанного пользователя все">
-          <div class="command-header">
-            <span class="command-name">Вступить в наследство @user</span>
-            <span class="command-rank rank-all">Все</span>
-          </div>
-          <div class="command-description">Вступает в наследство от указанного пользователя, если было оставлено завещание.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Вступить в наследство @username</code></div>
-        </div>
-
-        <div class="command-card" data-search="!передать создателя @user передать права создателя указанному пользователю ранг 5">
-          <div class="command-header">
-            <span class="command-name">!Передать создателя @user</span>
-            <span class="command-rank rank-5">Ранг 5</span>
-          </div>
-          <div class="command-description">Передаёт права создателя указанному пользователю напрямую.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>!Передать создателя @username</code></div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="category cat-orange" id="chat-config">
-      <h2><span class="icon">🛠️</span> Настройка чата</h2>
-      <p class="cat-desc">Управление закреплёнными сообщениями, описанием, правилами и общими настройками группы.</p>
-      <div class="cards">
-
-        <div class="command-card" data-search="!закреп !пин !pin закрепляет сообщение ответом ранг 1">
-          <div class="command-header">
-            <span class="command-name">!Закреп</span>
-            <span class="command-synonyms">!пин, !pin</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Закрепляет сообщение (используется ответом на сообщение).</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>!Закреп</code></div>
-        </div>
-
-        <div class="command-card" data-search="!закреп 12345 закрепляет по id ранг 1">
-          <div class="command-header">
-            <span class="command-name">!Закреп 12345</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Закрепляет сообщение по его ID.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>!Закреп 12345</code></div>
-        </div>
-
-        <div class="command-card" data-search="!открепить !анпин !unpin открепляет ранг 1">
-          <div class="command-header">
-            <span class="command-name">!Открепить</span>
-            <span class="command-synonyms">!анпин, !unpin</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Открепляет закреплённое сообщение.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>!Открепить</code></div>
-        </div>
-
-        <div class="command-card" data-search="!название новое название изменяет название чата ранг 1">
-          <div class="command-header">
-            <span class="command-name">!Название [Новое название]</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Изменяет название чата.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>!Название Мой уютный чат</code></div>
-        </div>
-
-        <div class="command-card" data-search="+описание чата текст с новой строки устанавливает описание чата ранг 1">
-          <div class="command-header">
-            <span class="command-name">+Описание чата</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Устанавливает описание чата. Текст указывается с новой строки.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>+Описание чата
-Добро пожаловать в наш чат!</code></div>
-        </div>
-
-        <div class="command-card" data-search="-описание чата удаляет описание ранг 1">
-          <div class="command-header">
-            <span class="command-name">-Описание чата</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Удаляет описание чата.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>-Описание чата</code></div>
-        </div>
-
-        <div class="command-card" data-search="+чат ссылка создаёт ссылку на чат ранг 1">
-          <div class="command-header">
-            <span class="command-name">+Чат ссылка</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Создаёт новую пригласительную ссылку на чат.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>+Чат ссылка</code></div>
-        </div>
-
-        <div class="command-card" data-search="-чат ссылка удаляет ссылку ранг 1">
-          <div class="command-header">
-            <span class="command-name">-Чат ссылка</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Удаляет текущую пригласительную ссылку.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>-Чат ссылка</code></div>
-        </div>
-
-        <div class="command-card" data-search="+правила текст с новой строки устанавливает правила ранг 1">
-          <div class="command-header">
-            <span class="command-name">+Правила</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Устанавливает правила чата. Текст указывается с новой строки.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>+Правила
-1. Уважайте друг друга
-2. Без спама</code></div>
-        </div>
-
-        <div class="command-card" data-search="+приветствие текст с новой строки устанавливает приветствие ранг 1">
-          <div class="command-header">
-            <span class="command-name">+Приветствие</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Устанавливает приветственное сообщение для новых участников. Текст указывается с новой строки.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>+Приветствие
-Добро пожаловать, {user}!</code></div>
-        </div>
-
-        <div class="command-card" data-search="+автокик включает автокик на выход ранг 1">
-          <div class="command-header">
-            <span class="command-name">+Автокик</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Включает автоматический кик участников при выходе из чата.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>+Автокик</code></div>
-        </div>
-
-        <div class="command-card" data-search="-автокик отключает автокик ранг 1">
-          <div class="command-header">
-            <span class="command-name">-Автокик</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Отключает автоматический кик при выходе из чата.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>-Автокик</code></div>
-        </div>
-
-        <div class="command-card" data-search="+чат запрещает писать обычным участникам ранг 1">
-          <div class="command-header">
-            <span class="command-name">+Чат</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Запрещает обычным участникам писать в чат (режим только для модераторов).</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>+Чат</code></div>
-        </div>
-
-        <div class="command-card" data-search="-чат разрешает писать ранг 1">
-          <div class="command-header">
-            <span class="command-name">-Чат</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Снова разрешает всем участникам писать в чат.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>-Чат</code></div>
-        </div>
-
-        <div class="command-card" data-search="+выходы включает уведомления о входах выходах ранг 1">
-          <div class="command-header">
-            <span class="command-name">+Выходы</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Включает уведомления о входах и выходах участников.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>+Выходы</code></div>
-        </div>
-
-        <div class="command-card" data-search="-выходы выключает уведомления ранг 1">
-          <div class="command-header">
-            <span class="command-name">-Выходы</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Выключает уведомления о входах и выходах участников.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>-Выходы</code></div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="category cat-blue" id="triggers">
-      <h2><span class="icon">🎯</span> Триггеры (автоматические наказания)</h2>
-      <p class="cat-desc">Правила, применяющие наказание автоматически при срабатывании условия.</p>
-      <div class="cards">
-
-        <div class="command-card" data-search="+триггер спам мут 10м при спаме мут на 10 минут ранг 3">
-          <div class="command-header">
-            <span class="command-name">+Триггер спам мут 10м</span>
-            <span class="command-rank rank-3">Ранг 3+</span>
-          </div>
-          <div class="command-description">При обнаружении спама — автоматически выдаётся мут на 10 минут.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>+Триггер спам мут 10м</code></div>
-        </div>
-
-        <div class="command-card" data-search="+триггер ссылки бан при ссылках бан ранг 3">
-          <div class="command-header">
-            <span class="command-name">+Триггер ссылки бан</span>
-            <span class="command-rank rank-3">Ранг 3+</span>
-          </div>
-          <div class="command-description">При отправке ссылок — автоматически выдаётся бан.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>+Триггер ссылки бан</code></div>
-        </div>
-
-        <div class="command-card" data-search="+триггер мат варн при мате предупреждение ранг 3">
-          <div class="command-header">
-            <span class="command-name">+Триггер мат варн</span>
-            <span class="command-rank rank-3">Ранг 3+</span>
-          </div>
-          <div class="command-description">При использовании нецензурной лексики — выдаётся предупреждение.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>+Триггер мат варн</code></div>
-        </div>
-
-        <div class="command-card" data-search="-триггер спам удалить триггер ранг 3">
-          <div class="command-header">
-            <span class="command-name">-Триггер спам</span>
-            <span class="command-rank rank-3">Ранг 3+</span>
-          </div>
-          <div class="command-description">Удаляет указанный триггер.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>-Триггер спам</code></div>
-        </div>
-
-        <div class="command-card" data-search="триггеры список всех триггеров в группе ранг 1">
-          <div class="command-header">
-            <span class="command-name">Триггеры</span>
-            <span class="command-rank rank-2">Ранг 1+</span>
-          </div>
-          <div class="command-description">Показывает список всех настроенных триггеров в группе.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Триггеры</code></div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="category cat-orange" id="dk">
-      <h2><span class="icon">🔐</span> Ограничения команд (ДК)</h2>
-      <p class="cat-desc">Настройка минимального ранга, требуемого для выполнения конкретных команд.</p>
-      <div class="cards">
-
-        <div class="command-card" data-search="дк выдача варнов 2 минимальный ранг для выдачи варнов ранг 5">
-          <div class="command-header">
-            <span class="command-name">дк выдача варнов 2</span>
-            <span class="command-rank rank-5">Ранг 5</span>
-          </div>
-          <div class="command-description">Устанавливает минимальный ранг 2 для выдачи предупреждений.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>дк выдача варнов 2</code></div>
-        </div>
-
-        <div class="command-card" data-search="дк бан 3 минимальный ранг для бана ранг 5">
-          <div class="command-header">
-            <span class="command-name">дк бан 3</span>
-            <span class="command-rank rank-5">Ранг 5</span>
-          </div>
-          <div class="command-description">Устанавливает минимальный ранг 3 для использования команды бана.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>дк бан 3</code></div>
-        </div>
-
-        <div class="command-card" data-search="дк кто админ 0 доступно всем ранг 5">
-          <div class="command-header">
-            <span class="command-name">дк кто админ 0</span>
-            <span class="command-rank rank-5">Ранг 5</span>
-          </div>
-          <div class="command-description">Делает команду «Кто админ» доступной всем участникам без ограничения по рангу.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>дк кто админ 0</code></div>
-        </div>
-
-        <div class="command-card" data-search="дк -смс 1 минимальный ранг для удаления сообщений ранг 5">
-          <div class="command-header">
-            <span class="command-name">дк -смс 1</span>
-            <span class="command-rank rank-5">Ранг 5</span>
-          </div>
-          <div class="command-description">Устанавливает минимальный ранг 1 для удаления сообщений.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>дк -смс 1</code></div>
-        </div>
-
-        <div class="command-card" data-search="дк кик неактив 2 минимальный ранг для кика неактивных ранг 5">
-          <div class="command-header">
-            <span class="command-name">дк кик неактив 2</span>
-            <span class="command-rank rank-5">Ранг 5</span>
-          </div>
-          <div class="command-description">Устанавливает минимальный ранг 2 для кика неактивных участников.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>дк кик неактив 2</code></div>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="category cat-blue" id="premium">
-      <h2><span class="icon">⭐</span> Премиум</h2>
-      <p class="cat-desc">Платные возможности, расширяющие функциональность байесовского фильтра.</p>
-      <div class="cards">
-
-        <div class="command-card" data-search="купить личный премиум 10 звёзд действует во всех группах все">
-          <div class="command-header">
-            <span class="command-name">Купить личный премиум</span>
-            <span class="command-rank rank-all">Все</span>
-          </div>
-          <div class="command-description">Личный премиум за 10 ⭐ — действует во всех группах, где состоит пользователь.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Купить личный премиум</code></div>
-        </div>
-
-        <div class="command-card" data-search="купить групповой премиум 5 звёзд действует только в этой группе админы">
-          <div class="command-header">
-            <span class="command-name">Купить групповой премиум</span>
-            <span class="command-rank rank-mod">Админы</span>
-          </div>
-          <div class="command-description">Групповой премиум за 5 ⭐ — действует только в текущей группе.</div>
-          <div class="command-example"><span class="copy-hint">копировать</span><code>Купить групповой премиум</code></div>
-        </div>
-
-      </div>
-    </section>
-
-    <div class="no-results" id="no-results">Ничего не найдено. Попробуйте другой запрос.</div>
-
-  </main>
-</div>
-
-<footer>
-  Документация бота <span>Немесис</span> (Немуся). Версия 1.0
-</footer>
-
-<script>
-(function(){
-  const cards = Array.from(document.querySelectorAll('.command-card'));
-  const sections = Array.from(document.querySelectorAll('section.category'));
-  const searchInput = document.getElementById('search');
-  const searchCount = document.getElementById('search-count');
-  const noResults = document.getElementById('no-results');
-
-  document.getElementById('stat-commands').textContent = cards.length;
-  document.getElementById('stat-categories').textContent = sections.length;
-
-  // ---- Search ----
-  function normalize(str){ return str.toLowerCase().trim(); }
-
-  function runSearch(){
-    const q = normalize(searchInput.value);
-    let visibleCount = 0;
-
-    sections.forEach(section => {
-      let sectionHasVisible = false;
-      section.querySelectorAll('.command-card').forEach(card => {
-        const haystack = normalize(
-          card.dataset.search + ' ' +
-          card.querySelector('.command-name').textContent
-        );
-        const match = q === '' || haystack.includes(q);
-        card.style.display = match ? '' : 'none';
-        if (match){ sectionHasVisible = true; visibleCount++; }
-      });
-      section.style.display = sectionHasVisible ? '' : 'none';
-    });
-
-    if (q === ''){
-      searchCount.textContent = '';
-    } else {
-      searchCount.textContent = visibleCount + ' из ' + cards.length;
-    }
-    noResults.style.display = (q !== '' && visibleCount === 0) ? 'block' : 'none';
-  }
-
-  searchInput.addEventListener('input', runSearch);
-
-  // ---- Copy to clipboard ----
-  document.querySelectorAll('.command-example').forEach(ex => {
-    ex.addEventListener('click', () => {
-      const codeLines = Array.from(ex.querySelectorAll('code')).map(c => c.textContent);
-      const text = codeLines.join('\n');
-      const hint = ex.querySelector('.copy-hint');
-      const originalText = hint.textContent;
-
-      const doFallback = () => {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); } catch(e){}
-        document.body.removeChild(ta);
-      };
-
-      const showCopied = () => {
-        ex.classList.add('copied');
-        hint.textContent = 'скопировано ✓';
-        setTimeout(() => {
-          ex.classList.remove('copied');
-          hint.textContent = originalText;
-        }, 1200);
-      };
-
-      if (navigator.clipboard && window.isSecureContext){
-        navigator.clipboard.writeText(text).then(showCopied).catch(() => { doFallback(); showCopied(); });
-      } else {
-        doFallback();
-        showCopied();
-      }
-    });
-  });
-
-  // ---- TOC active highlight on scroll ----
-  const tocLinks = Array.from(document.querySelectorAll('nav.toc a'));
-  const linkFor = id => tocLinks.find(a => a.getAttribute('href') === '#' + id);
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      const id = entry.target.id;
-      const link = linkFor(id);
-      if (!link) return;
-      if (entry.isIntersecting){
-        tocLinks.forEach(a => a.classList.remove('active'));
-        link.classList.add('active');
-      }
-    });
-  }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
-
-  sections.forEach(s => observer.observe(s));
-
-  // Smooth scroll (native via CSS scroll-behavior already, this ensures offset correctness)
-  tocLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-      const id = link.getAttribute('href').slice(1);
-      const target = document.getElementById(id);
-      if (target){
-        e.preventDefault();
-        const offset = 70;
-        const top = target.getBoundingClientRect().top + window.scrollY - offset;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
-    });
-  });
-})();
-</script>
+    <script>
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        const body = document.body;
+        
+        let currentTheme = localStorage.getItem('theme') || 'dark';
+        body.setAttribute('data-theme', currentTheme);
+        themeToggle.textContent = currentTheme === 'dark' ? '🌙' : '☀️';
+
+        themeToggle.addEventListener('click', () => {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', currentTheme);
+            themeToggle.textContent = currentTheme === 'dark' ? '🌙' : '☀️';
+            localStorage.setItem('theme', currentTheme);
+        });
+
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebar = document.getElementById('sidebar');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+        });
+
+        // Close sidebar on outside click (mobile)
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 1024 && 
+                !sidebar.contains(e.target) && 
+                !mobileMenuBtn.contains(e.target) &&
+                sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+            }
+        });
+
+        // Navigation
+        const navCategories = document.querySelectorAll('.nav-category');
+        
+        navCategories.forEach(nav => {
+            nav.addEventListener('click', () => {
+                const section = nav.getAttribute('data-section');
+                const targetSection = document.getElementById(section);
+                
+                if (targetSection) {
+                    navCategories.forEach(n => n.classList.remove('active'));
+                    nav.classList.add('active');
+                    
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    
+                    if (window.innerWidth <= 1024) {
+                        sidebar.classList.remove('open');
+                    }
+                }
+            });
+        });
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const categorySections = document.querySelectorAll('.category-section');
+        const noResults = document.getElementById('noResults');
+
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase().trim();
+            
+            if (searchTerm === '') {
+                categorySections.forEach(section => {
+                    section.style.display = 'block';
+                });
+                noResults.style.display = 'none';
+                return;
+            }
+
+            let hasResults = false;
+
+            categorySections.forEach(section => {
+                const text = section.textContent.toLowerCase();
+                
+                if (text.includes(searchTerm)) {
+                    section.style.display = 'block';
+                    hasResults = true;
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+
+            noResults.style.display = hasResults ? 'none' : 'block';
+        });
+
+        // Copy to clipboard
+        const commands = document.querySelectorAll('.command');
+        const copyNotification = document.getElementById('copyNotification');
+
+        commands.forEach(cmd => {
+            cmd.addEventListener('click', () => {
+                const text = cmd.textContent;
+                navigator.clipboard.writeText(text).then(() => {
+                    copyNotification.classList.add('show');
+                    setTimeout(() => {
+                        copyNotification.classList.remove('show');
+                    }, 2000);
+                });
+            });
+        });
+
+        // Scroll to top button
+        const scrollTop = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        scrollTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Animate sections on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = '0s';
+                    entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        categorySections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // Auto-highlight nav on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            categorySections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navCategories.forEach(nav => {
+                nav.classList.remove('active');
+                if (nav.getAttribute('data-section') === current) {
+                    nav.classList.add('active');
+                }
+            });
+        });
+    </script>
 
 </body>
 </html>
