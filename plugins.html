@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🧩 Плагины Немесис — Plugin System v2</title>
+<style>
+  :root{
+    --bg: #0d1117;
+    --card: #161b22;
+    --card-hover: #1c2229;
+    --border: #30363d;
+    --accent: #58a6ff;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --green: #3fb950;
+    --red: #f85149;
+    --orange: #d29922;
+    --purple: #bc8cff;
+    --cyan: #56d4dd;
+    --nav-h: 60px;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+
+  a{ color: var(--accent); text-decoration: none; }
+
+  /* NAV */
+  nav.topnav{
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 16px;
+    background: rgba(13,17,23,0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav.topnav::-webkit-scrollbar{ display:none; }
+
+  nav.topnav .brand{
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text);
+    white-space: nowrap;
+    padding: 8px 14px 8px 4px;
+    margin-right: 6px;
+    border-right: 1px solid var(--border);
+  }
+
+  nav.topnav a.navlink{
+    white-space: nowrap;
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: background 0.15s ease, color 0.15s ease;
+    font-weight: 600;
+  }
+
+  nav.topnav a.navlink:hover{
+    background: rgba(88,166,255,0.1);
+    color: var(--text);
+  }
+
+  nav.topnav a.navlink.active{
+    background: rgba(88,166,255,0.15);
+    color: var(--accent);
+  }
+
+  /* HEADER */
+  header{
+    background:
+      radial-gradient(ellipse 800px 300px at 50% 0%, rgba(88,166,255,0.12), transparent),
+      var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 52px 20px 36px;
+    text-align: center;
+  }
+
+  header h1{
+    margin: 0;
+    font-size: 2.3rem;
+    letter-spacing: -0.5px;
+  }
+
+  header .subtitle{
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-top: 8px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+  }
+
+  .stats{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 30px;
+  }
+
+  .stat-box{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 26px;
+    min-width: 130px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .stat-box:hover{ transform: translateY(-2px); border-color: rgba(88,166,255,0.4); }
+
+  .stat-box .num{
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .stat-box .label{
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-top: 4px;
+  }
+
+  /* LEGEND */
+  .legend{
+    max-width: 1000px;
+    margin: 32px auto 0;
+    padding: 18px 22px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .legend h4{
+    margin: 0 0 12px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+  }
+  .legend-items{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+  .legend-item{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* MAIN */
+  main{
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 36px 20px 60px;
+  }
+
+  .card{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    scroll-margin-top: calc(var(--nav-h) + 16px);
+    transition: border-color 0.2s ease;
+  }
+  .card:hover{ border-color: #3d4552; }
+
+  .card-header{
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  }
+
+  .card-header h2{
+    margin: 0;
+    font-size: 1.35rem;
+  }
+
+  .version{
+    font-size: 0.78rem;
+    color: var(--muted);
+    background: rgba(139,148,158,0.15);
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+
+  .card-desc{
+    padding: 16px 26px 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .card-body{
+    padding: 8px 26px 24px;
+  }
+
+  h3.subsection{
+    color: var(--accent);
+    font-size: 1.05rem;
+    margin: 26px 0 10px;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 8px;
+  }
+
+  .card-body h3.subsection:first-child{
+    margin-top: 14px;
+  }
+
+  table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+  }
+
+  thead th{
+    text-align: left;
+    color: var(--muted);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  tbody tr{
+    border-bottom: 1px solid var(--border);
+    transition: background 0.12s ease;
+  }
+  tbody tr:hover{ background: rgba(255,255,255,0.025); }
+
+  tbody tr:last-child{
+    border-bottom: none;
+  }
+
+  td{
+    padding: 12px;
+    vertical-align: top;
+    font-size: 0.92rem;
+  }
+
+  td.cmd-col{
+    width: 34%;
+  }
+
+  td.access-col{
+    width: 130px;
+    white-space: normal;
+  }
+
+  code{
+    background: #0d1117;
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    cursor: pointer;
+    display: inline-block;
+    margin: 1px 0;
+    position: relative;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  code:hover{
+    background: rgba(88,166,255,0.1);
+    border-color: rgba(88,166,255,0.5);
+  }
+  code.copied{
+    background: rgba(63,185,80,0.15) !important;
+    border-color: rgba(63,185,80,0.5) !important;
+    color: var(--green) !important;
+  }
+  code::after{
+    content: "📋";
+    font-size: 0.7em;
+    margin-left: 6px;
+    opacity: 0.35;
+  }
+  code.copied::after{
+    content: "✓";
+    opacity: 1;
+  }
+
+  .badge{
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+
+  .badge-r0{ background: rgba(63,185,80,0.15); color: var(--green); border: 1px solid rgba(63,185,80,0.4); }
+  .badge-r2{ background: rgba(86,212,221,0.15); color: var(--cyan); border: 1px solid rgba(86,212,221,0.4); }
+  .badge-r4{ background: rgba(210,153,34,0.15); color: var(--orange); border: 1px solid rgba(210,153,34,0.45); }
+  .badge-r5{ background: rgba(248,81,73,0.15); color: var(--red); border: 1px solid rgba(248,81,73,0.4); }
+  .badge-dk{ background: rgba(188,140,255,0.13); color: var(--purple); border: 1px dashed rgba(188,140,255,0.5); }
+  .badge-owner{ background: rgba(139,148,158,0.15); color: var(--muted); border: 1px solid rgba(139,148,158,0.35); }
+
+  .access-stack{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .access-note{
+    color: var(--muted);
+    font-size: 0.7rem;
+    line-height: 1.3;
+    max-width: 130px;
+  }
+
+  .db-tags{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px 26px 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .tag{
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-family: monospace;
+  }
+
+  .tag-db{
+    background: rgba(188,140,255,0.12);
+    color: var(--purple);
+    border: 1px solid rgba(188,140,255,0.35);
+  }
+
+  .tag-global{
+    background: rgba(86,212,221,0.12);
+    color: var(--cyan);
+    border: 1px solid rgba(86,212,221,0.35);
+  }
+
+  .restrictions-box{
+    margin: 4px 26px 20px;
+    padding: 14px 16px;
+    background: rgba(248,81,73,0.06);
+    border: 1px solid rgba(248,81,73,0.25);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 2;
+  }
+
+  .restrictions-box strong{
+    color: var(--red);
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+  }
+
+  .restrictions-box code{
+    margin: 2px 3px 2px 0;
+  }
+
+  footer{
+    text-align: center;
+    padding: 30px 20px 50px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+
+  footer .brand{
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* TOAST */
+  #copy-toast{
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--card);
+    border: 1px solid var(--green);
+    color: var(--text);
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 999;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  #copy-toast.show{
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  #copy-toast .tick{ color: var(--green); margin-right: 6px; }
+
+  /* RESPONSIVE TABLES */
+  @media (max-width: 700px){
+    thead{ display: none; }
+
+    table, tbody, tr, td{ display: block; width: 100%; }
+
+    tbody tr{
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      padding: 8px 4px;
+    }
+
+    td{
+      padding: 8px 12px;
+      border-bottom: none !important;
+    }
+
+    td.cmd-col, td.access-col{ width: 100%; }
+
+    td::before{
+      content: attr(data-label);
+      display: block;
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .access-note{ max-width: 100%; }
+
+    header h1{ font-size: 1.7rem; }
+
+    .stat-box{ min-width: 110px; padding: 12px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav" id="topnav">
+  <span class="brand">🧩 Немуся</span>
+  <a class="navlink" href="#fun" data-target="fun">🎲 Fun</a>
+  <a class="navlink" href="#reputation" data-target="reputation">⭐ Reputation</a>
+  <a class="navlink" href="#awards" data-target="awards">🏅 Awards</a>
+  <a class="navlink" href="#bookmarks" data-target="bookmarks">🔖 Bookmarks</a>
+  <a class="navlink" href="#profile" data-target="profile">🪪 Profile</a>
+  <a class="navlink" href="#mentions" data-target="mentions">📣 Mentions</a>
+</nav>
+
+<header>
+  <h1>🧩 Плагины Немесис</h1>
+  <div class="subtitle">Plugin System v2</div>
+  <div class="stats">
+    <div class="stat-box"><div class="num">6</div><div class="label">плагинов</div></div>
+    <div class="stat-box"><div class="num">60+</div><div class="label">команд</div></div>
+    <div class="stat-box"><div class="num">15</div><div class="label">таблиц БД</div></div>
+    <div class="stat-box"><div class="num">8</div><div class="label">дк-ограничений</div></div>
+  </div>
+</header>
+
+<div class="legend">
+  <h4>Сводка по уровням доступа</h4>
+  <div class="legend-items">
+    <div class="legend-item"><span class="badge badge-r0">0+</span> любой участник</div>
+    <div class="legend-item"><span class="badge badge-r2">2+</span> младший модератор и выше</div>
+    <div class="legend-item"><span class="badge badge-r4">4+</span> старший администратор и выше</div>
+    <div class="legend-item"><span class="badge badge-r5">5+</span> создатель</div>
+    <div class="legend-item"><span class="badge badge-dk">дк</span> настраивается командой «дк» (установка требует ранг 4+)</div>
+    <div class="legend-item"><span class="badge badge-owner">автор</span> только автор объекта</div>
+  </div>
+</div>
+
+<main>
+
+  <!-- 1. FUN -->
+  <section class="card" id="fun">
+    <div class="card-header">
+      <h2>🎲 Fun</h2>
+      <span class="version">v1.0.0</span>
+      <span class="badge badge-r0">все команды 0+</span>
+    </div>
+    <div class="card-desc">Развлекательные команды: шипперинг, мини-игры, пинг-понг.</div>
+    <div class="card-body">
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr><td class="cmd-col" data-label="Команда"><code>Шипперим</code></td><td data-label="Описание">Случайная пара из чата</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Шипперим @u1 @u2</code></td><td data-label="Описание">Указанная пара</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-Шип меня</code></td><td data-label="Описание">Исключить себя из шипперинга</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>+Шип меня</code></td><td data-label="Описание">Вернуться в шипперинг</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Пейринг</code></td><td data-label="Описание">Список пар чата</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Общий пейринг</code></td><td data-label="Описание">Список всех пар во вселенной</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!Сбросить пейринг</code></td><td data-label="Описание">Очистить свои пары</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!Скажи текст</code></td><td data-label="Описание">Повторить текст от лица бота. Если текст = «рандом X Y» — случайное число между X и Y</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Рандом X [Y]</code></td><td data-label="Описание">Случайное число от 0 до X, или от X до Y если Y указан</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!Инфа текст</code></td><td data-label="Описание">Выдаёт случайный процент 0-100</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!Выбери A или B</code></td><td data-label="Описание">Выбирает один из двух вариантов</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!Данет вопрос</code></td><td data-label="Описание">Случайный ответ: Да/Нет/Возможно/Скорее всего/Вряд ли и т.д.</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!Жребий @u1 @u2...</code></td><td data-label="Описание">Случайный выбор из указанных. Если никого не указано — из чата</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!Кто текст</code></td><td data-label="Описание">Назначает случайного участника на описанную роль</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Пинг / Кинг / Пиу / Бот</code></td><td data-label="Описание">Понг / Конг / Пау / На месте</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="db-tags">
+      <span class="tag tag-db">📦 fun_shipping_pairs</span>
+      <span class="tag tag-db">📦 fun_shipping_optout</span>
+    </div>
+  </section>
+
+  <!-- 2. REPUTATION -->
+  <section class="card" id="reputation">
+    <div class="card-header">
+      <h2>⭐ Reputation</h2>
+      <span class="version">v1.0.0</span>
+      <span class="badge badge-r0">почти всё 0+</span>
+    </div>
+    <div class="card-desc">Система рейтинга, звёзд и плюсования. Автоматический налог: −5% рейтинга каждые 3 дня, −1% монет каждые 2 дня.</div>
+    <div class="card-body">
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr><td class="cmd-col" data-label="Команда"><code>+число</code> (в ответ)</td><td data-label="Описание">Повысить репутацию. Макс. значение зависит от ранга пользователя (ранг 0=1, 1=3, 2=5, 3=10, 4=20, 5=50)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-число</code> (в ответ)</td><td data-label="Описание">Снизить репутацию</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>*число</code> / <code>^число</code> (в ответ)</td><td data-label="Описание">Начислить звёздные монеты</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>лайк, респект, F, уважение, увожение, жиза, жыза, плюс, красавчик, справедливо, meine respektierung</code> (в ответ)</td><td data-label="Описание">Синонимы +1 к репутации</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Рейтинг</code></td><td data-label="Описание">Топ-10 рейтинга чата</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Звёздность @user / !зв @user / звездность @user</code></td><td data-label="Описание">Звёздный уровень пользователя</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Моя звёздность / мзв / моя звездность</code></td><td data-label="Описание">Свой звёздный уровень</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Звёзды чата</code></td><td data-label="Описание">Топ-10 участников по звёздам в чате</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Все звёзды</code></td><td data-label="Описание">Глобальный топ звёзд по всем чатам</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!Повысить звёздность до N</code></td><td data-label="Описание">Установить свой уровень звёзд до указанного значения</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!Сбросить рейтинг / !обнулить рейтинг</code></td><td data-label="Описание">Обнулить рейтинг всего чата</td><td class="access-col" data-label="Доступ"><span class="badge badge-r4">4+</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="db-tags">
+      <span class="tag tag-db">📦 rep_rating</span>
+    </div>
+  </section>
+
+  <!-- 3. AWARDS -->
+  <section class="card" id="awards">
+    <div class="card-header">
+      <h2>🏅 Awards</h2>
+      <span class="version">v1.0.0</span>
+    </div>
+    <div class="card-desc">Система наград и медалей со степенями 1–8. Каждый ранг имеет максимальную степень: ранг 0=0, 1=1, 2=2, 3=4, 4=6, 5=8. Поддержка временных наград с автозапуском таймера.</div>
+    <div class="card-body">
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Наградить [степень] @user ↵ описание</code></td>
+            <td data-label="Описание">Выдать медаль (enter перед описанием обязателен). Степень опциональна — по умолч. 1</td>
+            <td class="access-col" data-label="Доступ">
+              <div class="access-stack">
+                <span class="badge badge-dk">дк наградить</span>
+                <span class="access-note">giver ИЛИ ранг для степени (1→1, 2→2, 3→4, 4→6, 5→8)</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Наградить степень удалить через Nд ↵ описание</code></td>
+            <td data-label="Описание">Временная награда с таймером</td>
+            <td class="access-col" data-label="Доступ">
+              <div class="access-stack">
+                <span class="badge badge-dk">дк наградить</span>
+                <span class="access-note">giver ИЛИ ранг для степени</span>
+              </div>
+            </td>
+          </tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>+Награждающий макс.степень @user</code></td><td data-label="Описание">Назначить пользователя награждающим с макс. степенью</td><td class="access-col" data-label="Доступ"><span class="badge badge-r4">4+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-Награждающий @user</code></td><td data-label="Описание">Удалить из награждающих</td><td class="access-col" data-label="Доступ"><span class="badge badge-r4">4+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Кто награждающий</code></td><td data-label="Описание">Список всех уполномоченных (макс. 10)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Снять все награды @user</code></td>
+            <td data-label="Описание">Удалить все награды участника</td>
+            <td class="access-col" data-label="Доступ">
+              <div class="access-stack">
+                <span class="badge badge-dk">дк снятие наград</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Снять награды от @user</code></td>
+            <td data-label="Описание">Удалить все награды, выданные этим пользователем</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк снятие наград</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Снять награду N @user / -награда N @user</code></td>
+            <td data-label="Описание">Удалить конкретную награду по номеру</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк снятие наград</span></td>
+          </tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Награды @user</code></td><td data-label="Описание">Показать все награды участника</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Мои награды</code></td><td data-label="Описание">Показать свои награды</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="restrictions-box">
+      <strong>🔒 дк-ограничения Awards (установка требует 4+)</strong>
+      <code>дк наградить (ранг)</code> — ограничить выдачу наград ·
+      <code>дк вызов наград (ранг)</code> — ограничить просмотр наград ·
+      <code>дк снятие наград (ранг)</code> — ограничить снятие наград ·
+      <code>дк управление наградами (ранг)</code> — ограничить управление награждающими
+    </div>
+    <div class="db-tags">
+      <span class="tag tag-db">📦 awards_medals</span>
+      <span class="tag tag-db">📦 awards_givers</span>
+      <span class="tag tag-db">📦 awards_restrictions</span>
+    </div>
+  </section>
+
+  <!-- 4. BOOKMARKS -->
+  <section class="card" id="bookmarks">
+    <div class="card-header">
+      <h2>🔖 Bookmarks</h2>
+      <span class="version">v1.0.0</span>
+    </div>
+    <div class="card-desc">Чатбук — система закладок на сообщения. Любой участник может добавлять, просматривать. Модерация через кладменов и дк-ограничения.</div>
+    <div class="card-body">
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>+Закладка название ↵ текст</code></td>
+            <td data-label="Описание">Создать закладку с описанием (enter обязателен)</td>
+            <td class="access-col" data-label="Доступ">
+              <div class="access-stack">
+                <span class="badge badge-dk">дк</span>
+                <span class="access-note">0+ если не задан</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>+Закладка название</code> (в ответ)</td>
+            <td data-label="Описание">Закладка на сообщение, на которое отвечаете</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Закладка N</code></td>
+            <td data-label="Описание">Показать закладку с ссылкой на исходное сообщение</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Чатбук [стр]</code></td>
+            <td data-label="Описание">Список всех закладок чата (по 10 на странице)</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Мои закладки [стр]</code></td>
+            <td data-label="Описание">Свои закладки</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Закладки @user [стр]</code></td>
+            <td data-label="Описание">Закладки пользователя</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Удалить закладку N / -закладка N</code></td>
+            <td data-label="Описание">Удалить закладку (только автор или модератор 2+)</td>
+            <td class="access-col" data-label="Доступ">
+              <div class="access-stack">
+                <span class="badge badge-owner">автор</span>
+                <span class="badge badge-r2">2+</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Исключить закладку N / убрать закладку N</code></td>
+            <td data-label="Описание">Скрыть из чатбука, не удаляя у автора</td>
+            <td class="access-col" data-label="Доступ">
+              <div class="access-stack">
+                <span class="badge badge-owner">автор</span>
+                <span class="badge badge-r2">2+</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>+Кладмен @user / вернуть кладмена / освободить кладмена</code></td>
+            <td data-label="Описание">Вернуть все закладки пользователя в чатбук</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк модерация закладок</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>-Кладмен @user / закрыть кладмена / убрать кладмена</code></td>
+            <td data-label="Описание">Скрыть все закладки пользователя из чатбука</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк модерация закладок</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="restrictions-box">
+      <strong>🔒 дк-ограничения Bookmarks (установка требует 4+)</strong>
+      <code>дк добавить закладку (ранг)</code> — мин. ранг для добавления ·
+      <code>дк вызвать закладку (ранг)</code> — мин. ранг для просмотра закладки ·
+      <code>дк чатбук (ранг)</code> — мин. ранг для чатбука ·
+      <code>дк модерация закладок (ранг)</code> — мин. ранг для модерации закладок
+    </div>
+    <div class="db-tags">
+      <span class="tag tag-db">📦 bookmarks</span>
+      <span class="tag tag-db">📦 bookmarks_banned</span>
+    </div>
+  </section>
+
+  <!-- 5. PROFILE -->
+  <section class="card" id="profile">
+    <div class="card-header">
+      <h2>🪪 Profile</h2>
+      <span class="version">v1.0.0</span>
+    </div>
+    <div class="card-desc">Анкета пользователя, карточка, описание, никнейм, звание, девиз, гражданство, ачивки, подписки. Некоторые поля глобальные (пол, город, др, описание, девиз, ачивки, подписки), некоторые per-chat (анкета, ник, звание, гражданство).</div>
+    <div class="card-body">
+
+      <h3 class="subsection">📋 Анкета</h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Моя анкета / Анкета @user</code></td>
+            <td data-label="Описание">Просмотр анкеты</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>+Анкета / -Анкета</code></td>
+            <td data-label="Описание">Включить/выключить видимость анкеты</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Мой пол м|ж|др</code></td><td data-label="Описание">Установить пол</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-Мой пол</code></td><td data-label="Описание">Удалить пол</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!Мой город название</code></td><td data-label="Описание">Установить город</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-Мой город</code></td><td data-label="Описание">Удалить город</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Мой др дд.мм.гг [всё/месяц/год]</code></td><td data-label="Описание">Установить ДР с настройкой видимости</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-Мой др</code></td><td data-label="Описание">Удалить ДР</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection">🆔 Карточка пользователя</h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Кто я / !роль / профиль / хто я</code></td>
+            <td data-label="Описание">Своя карточка с ником, званием, гражданством, полом, городом, ДР, девизом, рейтингом, звёздами, подписчиками</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Кто ты @user / Профиль @user</code></td>
+            <td data-label="Описание">Карточка пользователя</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Моя стата</code></td>
+            <td data-label="Описание">Статистика: рейтинг, монеты, звёзды, варны, подписчики, подписки, ачивки</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection">📝 Описание <span style="color:var(--muted); font-size:0.8rem; font-weight:400;">(макс. 3800 символов)</span></h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>О себе ↵ текст</code></td>
+            <td data-label="Описание">Установить описание (enter обязателен)</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>-О себе</code></td>
+            <td data-label="Описание">Удалить описание</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Описание @user</code></td>
+            <td data-label="Описание">Показать описание пользователя</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!Назначить описание @user ↵ текст</code></td><td data-label="Описание">Установить описание пользователю</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!Удалить описание @user</code></td><td data-label="Описание">Удалить описание пользователя</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection">📛 Никнейм <span style="color:var(--muted); font-size:0.8rem; font-weight:400;">(макс. 30 символов)</span></h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>+Ник текст / !ник текст</code></td>
+            <td data-label="Описание">Установить ник в чате</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Ник / Ник @user</code></td>
+            <td data-label="Описание">Показать ник</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Ник удалить / -ник</code></td>
+            <td data-label="Описание">Удалить ник</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!Назначить ник @user ↵ текст</code></td><td data-label="Описание">Установить ник пользователю</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!Удалить ник @user</code></td><td data-label="Описание">Удалить ник пользователя</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection">🎖️ Звание <span style="color:var(--muted); font-size:0.8rem; font-weight:400;">(макс. 30 символов)</span></h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>+Звание текст / !звание текст</code></td>
+            <td data-label="Описание">Установить звание</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Звание / Звание @user</code></td>
+            <td data-label="Описание">Показать звание</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Звание удалить / -звание</code></td>
+            <td data-label="Описание">Удалить звание</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!Назначить звание @user ↵ текст</code></td><td data-label="Описание">Установить звание пользователю</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!Удалить звание @user</code></td><td data-label="Описание">Удалить звание пользователя</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection">💬 Девиз <span style="color:var(--muted); font-size:0.8rem; font-weight:400;">(макс. 100 символов)</span></h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>+Девиз текст</code></td>
+            <td data-label="Описание">Установить девиз (отображается в рейтингах)</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>-Девиз</code></td>
+            <td data-label="Описание">Удалить девиз</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>!Девиз</code></td>
+            <td data-label="Описание">Показать свой девиз</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection">🏡 Гражданство</h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>+Гражданство</code></td>
+            <td data-label="Описание">Получить гражданство чата (значок 🏡 в статистике)</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Все граждане / кто гражданин / кто граждане</code></td>
+            <td data-label="Описание">Список граждан чата</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection">🏆 Ачивки</h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr><td class="cmd-col" data-label="Команда"><code>Мои ачивки</code></td><td data-label="Описание">Список достижений + общая статистика</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>+Ачивки / -Ачивки</code></td><td data-label="Описание">Открыть/скрыть просмотр ачивок для других</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Твои ачивки @user / покажи ачивки @user</code></td><td data-label="Описание">Ачивки пользователя (если открыты)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection">📡 Подписки <span style="color:var(--muted); font-size:0.8rem; font-weight:400;">(макс. 50 подписок, призыв: VIP 120 / обычный 20)</span></h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr><td class="cmd-col" data-label="Команда"><code>+Подписка @user</code></td><td data-label="Описание">Подписаться на пользователя</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-Подписка @user</code></td><td data-label="Описание">Отписаться</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Созвать своих / позвать своих</code></td><td data-label="Описание">Упомянуть всех своих подписчиков</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Все сабы</code></td><td data-label="Описание">Топ инфлюенсеров вселенной</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Сабы чата</code></td><td data-label="Описание">Топ инфлюенсеров в чате</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Мои подписки</code></td><td data-label="Описание">Кого вы читаете</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Мои сабы</code></td><td data-label="Описание">Кто читает вас</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Подписки @user</code></td><td data-label="Описание">Кто читает пользователя</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection">🔧 Прочее</h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>!Регистрация @user / !рег @user</code></td>
+            <td data-label="Описание">Дата регистрации во вселенной Немесис</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>!Ид @user / !id @user</code></td>
+            <td data-label="Описание">Цифровой ID пользователя</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+    <div class="restrictions-box">
+      <strong>🔒 дк-ограничения Profile (установка требует 4+)</strong>
+      <code>профиль</code>
+      <code>анкета</code>
+      <code>установить ник</code>
+      <code>ники</code>
+      <code>показать ник</code>
+      <code>показать свой ник</code>
+      <code>установить звание</code>
+      <code>вызвать звание</code>
+      <code>установить описание</code>
+      <code>вызвать описание</code>
+      <code>подписчики пользователя</code>
+      <code>гражданство</code>
+      <code>кто добавил</code>
+      <code>рег</code>
+      <code>ид</code>
+      <code>девиз</code>
+    </div>
+    <div class="db-tags">
+      <span class="tag tag-global">🌐 profile_global</span>
+      <span class="tag tag-db">📦 profile_chat</span>
+      <span class="tag tag-db">📦 profile_subscriptions</span>
+      <span class="tag tag-db">📦 profile_achievements</span>
+      <span class="tag tag-db">📦 profile_restrictions</span>
+    </div>
+  </section>
+
+  <!-- 6. MENTIONS -->
+  <section class="card" id="mentions">
+    <div class="card-header">
+      <h2>📣 Mentions</h2>
+      <span class="version">v1.0.0</span>
+    </div>
+    <div class="card-desc">Команды массовых упоминаний. Батчевая отправка по 10 упоминаний с задержкой 0.5с, макс. 50 за вызов. Автоудаление команды.</div>
+    <div class="card-body">
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr><td class="cmd-col" data-label="Команда"><code>Позвать молчунов / созвать молчунов</code></td><td data-label="Описание">Упомянуть неактивных участников (&gt;14 дней без сообщений)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Позвать @u1 @u2 ...</code></td><td data-label="Описание">Упомянуть указанных пользователей</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Позвать</code> (в ответ на сообщение)</td><td data-label="Описание">Упомянуть всех @username из цитируемого сообщения</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Созвать всех ↵ текст / Общий сбор ↵ текст</code></td>
+            <td data-label="Описание">Упомянуть всех участников (из списка админов чата)</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк общий сбор</span></td>
+          </tr>
+          <tr>
+            <td class="cmd-col" data-label="Команда"><code>Созвать онлайн ↵ текст</code></td>
+            <td data-label="Описание">Упомянуть активных за последние 24 часа</td>
+            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк общий сбор</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="restrictions-box">
+      <strong>🔒 дк-ограничения Mentions (установка требует 4+)</strong>
+      <code>дк общий сбор (ранг)</code> — ограничить массовый созыв
+      <br><br>
+      <strong style="margin-top:10px;">дк-заглушки Mentions <span class="badge badge-r4" style="vertical-align:middle;">4+</span></strong>
+      <code>олды</code>
+      <code>новички</code>
+      <code>актив</code>
+      <code>стата</code>
+      <code>чат инфо</code>
+      <code>код беседы</code>
+    </div>
+    <div class="db-tags">
+      <span class="tag tag-db">📦 mention_restrictions</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span class="brand">Nemesis Plugin System</span>
+</footer>
+
+<div id="copy-toast"><span class="tick">✓</span><span id="copy-toast-text">Скопировано</span></div>
+
+<script>
+  // Click-to-copy for command <code> tags
+  const toast = document.getElementById('copy-toast');
+  const toastText = document.getElementById('copy-toast-text');
+  let toastTimer = null;
+
+  document.addEventListener('click', function(e){
+    const codeEl = e.target.closest('code');
+    if(!codeEl || !codeEl.closest('main')) return;
+
+    const raw = codeEl.textContent.replace(/\s*📋\s*$/,'').trim();
+
+    const doFeedback = function(){
+      codeEl.classList.add('copied');
+      setTimeout(function(){ codeEl.classList.remove('copied'); }, 1000);
+
+      toastText.textContent = 'Скопировано: ' + raw;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1600);
+    };
+
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(raw).then(doFeedback).catch(function(){
+        fallbackCopy(raw);
+        doFeedback();
+      });
+    } else {
+      fallbackCopy(raw);
+      doFeedback();
+    }
+  });
+
+  function fallbackCopy(text){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); }catch(err){}
+    document.body.removeChild(ta);
+  }
+
+  // Scrollspy for nav highlighting
+  const sections = document.querySelectorAll('main .card[id]');
+  const navLinks = document.querySelectorAll('.navlink');
+
+  const observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        navLinks.forEach(function(link){ link.classList.remove('active'); });
+        const active = document.querySelector('.navlink[data-target="' + entry.target.id + '"]');
+        if(active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+
+  sections.forEach(function(s){ observer.observe(s); });
+</script>
+
+</body>
+</html>
