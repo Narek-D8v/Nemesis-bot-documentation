@@ -2,28 +2,43 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>🧩 Плагины Немесис — Plugin System v2</title>
 <style>
   :root{
-    --bg: #0d1117;
-    --card: #161b22;
-    --card-hover: #1c2229;
-    --border: #30363d;
+    --bg: #0b0e14;
+    --bg-alt: #080b10;
+    --card: #131822;
+    --card-hover: #181e2a;
+    --border: #28303f;
+    --border-bright: #3a4560;
     --accent: #58a6ff;
+    --accent-glow: rgba(88,166,255,0.25);
+    --accent-dim: rgba(88,166,255,0.1);
     --text: #e6edf3;
-    --muted: #8b949e;
+    --text-bright: #f0f6fc;
+    --muted: #7d8799;
+    --muted-dim: #4f5a6b;
     --green: #3fb950;
+    --green-dim: rgba(63,185,80,0.12);
     --red: #f85149;
     --orange: #d29922;
     --purple: #bc8cff;
     --cyan: #56d4dd;
-    --nav-h: 60px;
+    --nav-h: 56px;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-xs: 7px;
   }
 
-  *{ box-sizing: border-box; }
+  *{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
   html{ scroll-behavior: smooth; }
+
+  ::-webkit-scrollbar{ width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track{ background: var(--bg); }
+  ::-webkit-scrollbar-thumb{ background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover{ background: var(--border-bright); }
 
   body{
     margin: 0;
@@ -31,12 +46,25 @@
     background: var(--bg);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
   a{ color: var(--accent); text-decoration: none; }
+  a:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
-  /* NAV */
+  /* ——— SCROLL PROGRESS BAR ——— */
+  #progress-bar{
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--purple));
+    z-index: 200;
+    width: 0%;
+    transition: width 0.1s linear;
+    pointer-events: none;
+  }
+
+  /* ——— NAV ——— */
   nav.topnav{
     position: sticky;
     top: 0;
@@ -44,69 +72,164 @@
     height: var(--nav-h);
     display: flex;
     align-items: center;
-    gap: 4px;
-    padding: 0 16px;
-    background: rgba(13,17,23,0.85);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    gap: 2px;
+    padding: 0 12px;
+    background: rgba(11,14,20,0.82);
+    backdrop-filter: blur(20px) saturate(1.2);
+    -webkit-backdrop-filter: blur(20px) saturate(1.2);
     border-bottom: 1px solid var(--border);
     overflow-x: auto;
+    overflow-y: hidden;
     scrollbar-width: none;
+    -ms-overflow-style: none;
   }
-  nav.topnav::-webkit-scrollbar{ display:none; }
+  nav.topnav::-webkit-scrollbar{ display: none; }
 
   nav.topnav .brand{
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 0.85rem;
     color: var(--text);
     white-space: nowrap;
-    padding: 8px 14px 8px 4px;
-    margin-right: 6px;
+    padding: 6px 12px 6px 4px;
+    margin-right: 4px;
     border-right: 1px solid var(--border);
+    flex-shrink: 0;
   }
 
   nav.topnav a.navlink{
     white-space: nowrap;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     color: var(--muted);
-    padding: 8px 12px;
+    padding: 8px 11px;
     border-radius: 8px;
-    transition: background 0.15s ease, color 0.15s ease;
+    transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
     font-weight: 600;
+    flex-shrink: 0;
+    cursor: pointer;
+    position: relative;
   }
 
-  nav.topnav a.navlink:hover{
-    background: rgba(88,166,255,0.1);
-    color: var(--text);
-  }
+  nav.topnav a.navlink:hover{ background: var(--accent-dim); color: var(--text-bright); }
 
   nav.topnav a.navlink.active{
-    background: rgba(88,166,255,0.15);
+    background: var(--accent-dim);
     color: var(--accent);
+    box-shadow: inset 0 -2px 0 var(--accent);
   }
 
-  /* HEADER */
-  header{
-    background:
-      radial-gradient(ellipse 800px 300px at 50% 0%, rgba(88,166,255,0.12), transparent),
-      var(--bg);
-    border-bottom: 1px solid var(--border);
-    padding: 52px 20px 36px;
+  /* ——— SEARCH BAR ——— */
+  #search-wrap{
+    position: relative;
+    margin: 0 auto;
+    margin-top: -16px;
+    margin-bottom: 4px;
+    max-width: 480px;
+    padding: 0 16px;
+  }
+  #search-wrap svg{
+    position: absolute;
+    left: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+    pointer-events: none;
+    opacity: 0.6;
+  }
+  #search{
+    display: block;
+    width: 100%;
+    padding: 12px 16px 12px 52px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+  #search::placeholder{ color: var(--muted-dim); font-size: 0.85rem; }
+  #search:focus{
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow), 0 4px 16px rgba(0,0,0,0.3);
+    background: var(--card-hover);
+  }
+  #search-clear{
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%) scale(0);
+    width: 22px;
+    height: 22px;
+    border: none;
+    background: var(--border);
+    border-radius: 50%;
+    color: var(--bg);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, background 0.2s ease;
+    line-height: 1;
+  }
+  #search-clear.visible{ transform: translateY(-50%) scale(1); }
+  #search-clear:hover{ background: var(--muted); }
+
+  .search-empty{
     text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 0.95rem;
+    display: none;
+  }
+  .search-empty.show{ display: block; }
+  .search-empty kbd{
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* ——— HEADER ——— */
+  header{
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 20px 32px;
+    text-align: center;
+  }
+  header::before{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 900px 300px at 50% -30%, rgba(88,166,255,0.10), transparent),
+      radial-gradient(ellipse 500px 200px at 20% 80%, rgba(188,140,255,0.06), transparent);
+    z-index: -1;
+    pointer-events: none;
   }
 
   header h1{
     margin: 0;
-    font-size: 2.3rem;
+    font-size: clamp(1.6rem, 4.5vw, 2.3rem);
     letter-spacing: -0.5px;
+    color: var(--text-bright);
   }
 
   header .subtitle{
     color: var(--accent);
     font-weight: 600;
-    letter-spacing: 1.5px;
-    margin-top: 8px;
-    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-top: 6px;
+    font-size: 0.78rem;
     text-transform: uppercase;
   }
 
@@ -114,333 +237,488 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 14px;
-    margin-top: 30px;
+    gap: 10px;
+    margin-top: 24px;
   }
 
   .stat-box{
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px 26px;
-    min-width: 130px;
-    transition: transform 0.15s ease, border-color 0.15s ease;
+    border-radius: var(--radius-sm);
+    padding: 14px 22px;
+    min-width: 110px;
+    transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), border-color 0.3s ease, box-shadow 0.3s ease;
   }
-  .stat-box:hover{ transform: translateY(-2px); border-color: rgba(88,166,255,0.4); }
+  .stat-box:hover{
+    transform: translateY(-4px) scale(1.02);
+    border-color: rgba(88,166,255,0.3);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
 
   .stat-box .num{
-    font-size: 1.6rem;
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
     font-weight: 700;
     color: var(--accent);
   }
 
   .stat-box .label{
     color: var(--muted);
-    font-size: 0.8rem;
-    margin-top: 4px;
+    font-size: 0.73rem;
+    margin-top: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
   }
 
-  /* LEGEND */
+  /* ——— LEGEND ——— */
   .legend{
     max-width: 1000px;
-    margin: 32px auto 0;
-    padding: 18px 22px;
+    margin: 24px auto 0;
+    padding: 16px 20px;
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--radius-sm);
   }
   .legend h4{
-    margin: 0 0 12px;
-    font-size: 0.85rem;
+    margin: 0 0 10px;
+    font-size: 0.75rem;
     text-transform: uppercase;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.8px;
     color: var(--muted);
   }
   .legend-items{
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 20px;
+    gap: 8px 18px;
   }
   .legend-item{
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 0.85rem;
+    gap: 6px;
+    font-size: 0.82rem;
     color: var(--muted);
   }
 
-  /* MAIN */
+  /* ——— MAIN ——— */
   main{
     max-width: 1000px;
     margin: 0 auto;
-    padding: 36px 20px 60px;
+    padding: 28px 16px 48px;
   }
 
+  /* ——— CARD ——— */
   .card{
+    position: relative;
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    margin-bottom: 28px;
+    border-radius: var(--radius);
+    margin-bottom: 24px;
     overflow: hidden;
-    scroll-margin-top: calc(var(--nav-h) + 16px);
-    transition: border-color 0.2s ease;
+    scroll-margin-top: calc(var(--nav-h) + 14px);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.55s cubic-bezier(0.16,1,0.3,1), transform 0.55s cubic-bezier(0.16,1,0.3,1), border-color 0.35s ease, box-shadow 0.35s ease;
   }
-  .card:hover{ border-color: #3d4552; }
+  .card.card-visible{
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .card:hover{
+    border-color: var(--border-bright);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+  }
 
   .card-header{
-    padding: 22px 26px;
+    padding: 18px 22px;
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: 10px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    gap: 8px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.025), transparent);
+    cursor: default;
   }
 
   .card-header h2{
     margin: 0;
-    font-size: 1.35rem;
+    font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+    color: var(--text-bright);
   }
 
-  .version{
-    font-size: 0.78rem;
+  .card-header .anchor-link{
+    opacity: 0;
+    font-size: 0.85rem;
     color: var(--muted);
-    background: rgba(139,148,158,0.15);
-    padding: 3px 9px;
-    border-radius: 6px;
+    transition: opacity 0.2s ease;
+    text-decoration: none;
+    margin-left: 4px;
+  }
+  .card-header:hover .anchor-link{ opacity: 0.5; }
+  .card-header .anchor-link:hover{ opacity: 1 !important; color: var(--accent); }
+
+  .version{
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: rgba(139,148,158,0.1);
+    padding: 3px 8px;
+    border-radius: var(--radius-xs);
+    border: 1px solid transparent;
   }
 
   .card-desc{
-    padding: 16px 26px 0;
+    padding: 14px 22px 0;
     color: var(--muted);
-    font-size: 0.95rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
   }
 
-  .card-body{
-    padding: 8px 26px 24px;
-  }
+  .card-body{ padding: 6px 22px 20px; }
 
   h3.subsection{
     color: var(--accent);
-    font-size: 1.05rem;
-    margin: 26px 0 10px;
-    border-bottom: 1px dashed var(--border);
-    padding-bottom: 8px;
+    font-size: 0.95rem;
+    margin: 22px 0 8px;
+    border-bottom: 1px dashed rgba(88,166,255,0.2);
+    padding-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 
-  .card-body h3.subsection:first-child{
-    margin-top: 14px;
-  }
+  .card-body h3.subsection:first-child{ margin-top: 12px; }
 
+  /* ——— TABLES ——— */
   table{
     width: 100%;
     border-collapse: collapse;
-    margin-top: 12px;
+    margin-top: 10px;
   }
 
   thead th{
     text-align: left;
     color: var(--muted);
-    font-size: 0.78rem;
+    font-size: 0.7rem;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    padding: 10px 12px;
+    letter-spacing: 0.6px;
+    padding: 8px 10px;
     border-bottom: 1px solid var(--border);
   }
 
   tbody tr{
     border-bottom: 1px solid var(--border);
-    transition: background 0.12s ease;
+    transition: background 0.2s ease;
   }
   tbody tr:hover{ background: rgba(255,255,255,0.025); }
-
-  tbody tr:last-child{
-    border-bottom: none;
-  }
+  tbody tr:last-child{ border-bottom: none; }
 
   td{
-    padding: 12px;
+    padding: 10px;
     vertical-align: top;
-    font-size: 0.92rem;
+    font-size: 0.88rem;
   }
 
-  td.cmd-col{
-    width: 34%;
-  }
+  td.cmd-col{ width: 34%; }
+  td.access-col{ width: 135px; white-space: normal; }
 
-  td.access-col{
-    width: 130px;
-    white-space: normal;
-  }
-
+  /* ——— CODE ——— */
   code{
-    background: #0d1117;
+    background: linear-gradient(135deg, #0f1420, #0a0d13);
     border: 1px solid var(--border);
     color: var(--accent);
     font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-    padding: 3px 8px;
-    border-radius: 6px;
-    font-size: 0.85rem;
+    padding: 4px 14px 4px 12px;
+    border-radius: 20px;
+    font-size: 0.82rem;
     white-space: pre-wrap;
     word-break: break-word;
     cursor: pointer;
     display: inline-block;
-    margin: 1px 0;
+    margin: 2px 1px;
     position: relative;
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.2s ease, transform 0.2s cubic-bezier(0.16,1,0.3,1), box-shadow 0.25s ease;
+    user-select: all;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
   }
   code:hover{
-    background: rgba(88,166,255,0.1);
+    background: linear-gradient(135deg, rgba(88,166,255,0.12), rgba(88,166,255,0.05));
     border-color: rgba(88,166,255,0.5);
+    box-shadow: 0 2px 10px rgba(88,166,255,0.12), 0 1px 3px rgba(0,0,0,0.3);
+    transform: translateY(-1px);
   }
+  code:active{ transform: scale(0.94); }
   code.copied{
-    background: rgba(63,185,80,0.15) !important;
+    background: linear-gradient(135deg, rgba(63,185,80,0.15), rgba(63,185,80,0.06)) !important;
     border-color: rgba(63,185,80,0.5) !important;
     color: var(--green) !important;
+    box-shadow: 0 0 0 3px rgba(63,185,80,0.12), 0 2px 10px rgba(63,185,80,0.1) !important;
   }
   code::after{
-    content: "📋";
-    font-size: 0.7em;
-    margin-left: 6px;
-    opacity: 0.35;
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin-left: 5px;
+    vertical-align: middle;
+    background: var(--muted-dim);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='13' height='13' rx='2' ry='2'%3E%3C/rect%3E%3Cpath d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'%3E%3C/path%3E%3C/svg%3E") no-repeat center;
+    mask-size: contain;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='13' height='13' rx='2' ry='2'%3E%3C/rect%3E%3Cpath d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'%3E%3C/path%3E%3C/svg%3E") no-repeat center;
+    -webkit-mask-size: contain;
+    opacity: 0.4;
+    pointer-events: none;
+    transition: opacity 0.25s ease, background 0.25s ease;
   }
+  code:hover::after{ opacity: 0.7; }
   code.copied::after{
-    content: "✓";
+    width: 18px;
+    height: 18px;
+    background: var(--green);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E") no-repeat center;
+    mask-size: contain;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E") no-repeat center;
+    -webkit-mask-size: contain;
     opacity: 1;
+    animation: pop 0.3s cubic-bezier(0.16,1,0.3,1);
   }
 
+  @keyframes pop{
+    0%{ transform: scale(0.5); opacity: 0; }
+    60%{ transform: scale(1.15); }
+    100%{ transform: scale(1); opacity: 1; }
+  }
+
+  /* Inline copy tooltip */
+  .copy-tip{
+    position: fixed;
+    pointer-events: none;
+    background: var(--card);
+    border: 1px solid var(--green);
+    color: var(--green);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    z-index: 999;
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+    transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.16,1,0.3,1);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    white-space: nowrap;
+    letter-spacing: 0.2px;
+  }
+  .copy-tip.show{
+    opacity: 1;
+    transform: translateY(-4px) scale(1);
+  }
+
+  /* ——— BADGES ——— */
   .badge{
     display: inline-block;
     padding: 2px 9px;
     border-radius: 999px;
-    font-size: 0.7rem;
+    font-size: 0.63rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.3px;
     white-space: nowrap;
+    line-height: 1.4;
+    transition: filter 0.2s ease;
   }
-
-  .badge-r0{ background: rgba(63,185,80,0.15); color: var(--green); border: 1px solid rgba(63,185,80,0.4); }
-  .badge-r2{ background: rgba(86,212,221,0.15); color: var(--cyan); border: 1px solid rgba(86,212,221,0.4); }
-  .badge-r4{ background: rgba(210,153,34,0.15); color: var(--orange); border: 1px solid rgba(210,153,34,0.45); }
-  .badge-r5{ background: rgba(248,81,73,0.15); color: var(--red); border: 1px solid rgba(248,81,73,0.4); }
-  .badge-dk{ background: rgba(188,140,255,0.13); color: var(--purple); border: 1px dashed rgba(188,140,255,0.5); }
-  .badge-owner{ background: rgba(139,148,158,0.15); color: var(--muted); border: 1px solid rgba(139,148,158,0.35); }
+  .badge:hover{ filter: brightness(1.2); }
+  .badge-r0{ background: rgba(63,185,80,0.1); color: var(--green); border: 1px solid rgba(63,185,80,0.3); }
+  .badge-r2{ background: rgba(86,212,221,0.1); color: var(--cyan); border: 1px solid rgba(86,212,221,0.3); }
+  .badge-r4{ background: rgba(210,153,34,0.1); color: var(--orange); border: 1px solid rgba(210,153,34,0.35); }
+  .badge-r5{ background: rgba(248,81,73,0.1); color: var(--red); border: 1px solid rgba(248,81,73,0.3); }
+  .badge-dk{ background: rgba(188,140,255,0.08); color: var(--purple); border: 1px dashed rgba(188,140,255,0.4); }
+  .badge-owner{ background: rgba(139,148,158,0.1); color: var(--muted); border: 1px solid rgba(139,148,158,0.25); }
 
   .access-stack{
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
+    gap: 3px;
   }
   .access-note{
+    display: block;
     color: var(--muted);
-    font-size: 0.7rem;
+    font-size: 0.67rem;
     line-height: 1.3;
-    max-width: 130px;
+    max-width: 200px;
+    margin-top: 3px;
   }
 
+  /* ——— DB TAGS ——— */
   .db-tags{
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    padding: 16px 26px 24px;
+    gap: 6px;
+    padding: 14px 22px 18px;
     border-top: 1px solid var(--border);
+    background: rgba(255,255,255,0.01);
   }
 
   .tag{
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     padding: 3px 10px;
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     font-family: monospace;
+    transition: filter 0.2s ease;
   }
-
+  .tag:hover{ filter: brightness(1.3); }
   .tag-db{
-    background: rgba(188,140,255,0.12);
+    background: rgba(188,140,255,0.08);
     color: var(--purple);
-    border: 1px solid rgba(188,140,255,0.35);
+    border: 1px solid rgba(188,140,255,0.25);
   }
-
   .tag-global{
-    background: rgba(86,212,221,0.12);
+    background: rgba(86,212,221,0.08);
     color: var(--cyan);
-    border: 1px solid rgba(86,212,221,0.35);
+    border: 1px solid rgba(86,212,221,0.25);
   }
 
+  /* ——— RESTRICTIONS BOX ——— */
   .restrictions-box{
-    margin: 4px 26px 20px;
-    padding: 14px 16px;
-    background: rgba(248,81,73,0.06);
-    border: 1px solid rgba(248,81,73,0.25);
-    border-radius: 10px;
-    font-size: 0.85rem;
+    margin: 4px 22px 16px;
+    padding: 12px 16px;
+    background: rgba(248,81,73,0.04);
+    border: 1px solid rgba(248,81,73,0.18);
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
     color: var(--muted);
-    line-height: 2;
+    line-height: 2.1;
+    transition: border-color 0.2s ease;
   }
-
+  .restrictions-box:hover{ border-color: rgba(248,81,73,0.35); }
   .restrictions-box strong{
     color: var(--red);
     display: block;
-    margin-bottom: 6px;
-    font-size: 0.85rem;
+    margin-bottom: 4px;
+    font-size: 0.82rem;
   }
+  .restrictions-box code{ margin: 2px 3px 2px 0; }
 
-  .restrictions-box code{
-    margin: 2px 3px 2px 0;
-  }
-
+  /* ——— FOOTER ——— */
   footer{
     text-align: center;
-    padding: 30px 20px 50px;
+    padding: 24px 20px 40px;
     color: var(--muted);
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     border-top: 1px solid var(--border);
   }
+  footer .brand{ color: var(--accent); font-weight: 600; }
 
-  footer .brand{
-    color: var(--accent);
-    font-weight: 600;
-  }
-
-  /* TOAST */
+  /* ——— TOAST ——— */
   #copy-toast{
     position: fixed;
     left: 50%;
-    bottom: 28px;
-    transform: translateX(-50%) translateY(20px);
+    bottom: 24px;
+    transform: translateX(-50%) translateY(16px) scale(0.95);
     background: var(--card);
     border: 1px solid var(--green);
     color: var(--text);
-    padding: 10px 18px;
-    border-radius: 10px;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
     font-size: 0.85rem;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    transition: opacity 0.3s cubic-bezier(0.16,1,0.3,1), transform 0.3s cubic-bezier(0.16,1,0.3,1);
     z-index: 999;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
   #copy-toast.show{
     opacity: 1;
-    transform: translateX(-50%) translateY(0);
+    transform: translateX(-50%) translateY(0) scale(1);
   }
-  #copy-toast .tick{ color: var(--green); margin-right: 6px; }
+  #copy-toast .icon{
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--green-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--green);
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
 
-  /* RESPONSIVE TABLES */
+  /* ——— SCROLL TO TOP ——— */
+  #scroll-top{
+    position: fixed;
+    right: 20px;
+    bottom: 76px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    z-index: 90;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  }
+  #scroll-top.visible{
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  #scroll-top:hover{
+    background: var(--card-hover);
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 6px 20px rgba(88,166,255,0.15);
+  }
+  #scroll-top:active{ transform: scale(0.88); }
+
+  /* ——— KEYBOARD HINT ——— */
+  .kbd-hint{
+    position: fixed;
+    right: 20px;
+    bottom: 128px;
+    color: var(--muted-dim);
+    font-size: 0.68rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    text-align: right;
+    line-height: 1.6;
+  }
+  .kbd-hint.visible{ opacity: 0.5; }
+  .kbd-hint kbd{
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    font-family: inherit;
+    color: var(--muted);
+  }
+
+  /* ——— RESPONSIVE ——— */
   @media (max-width: 700px){
     thead{ display: none; }
-
     table, tbody, tr, td{ display: block; width: 100%; }
 
     tbody tr{
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       margin-bottom: 12px;
-      padding: 8px 4px;
+      padding: 8px 6px;
     }
 
     td{
-      padding: 8px 12px;
+      padding: 7px 10px;
       border-bottom: none !important;
     }
 
@@ -450,23 +728,68 @@
       content: attr(data-label);
       display: block;
       color: var(--muted);
-      font-size: 0.72rem;
+      font-size: 0.62rem;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
-    .access-note{ max-width: 100%; }
+    .access-note{ max-width: 100%; margin-top: 4px; }
 
-    header h1{ font-size: 1.7rem; }
+    header{ padding: 28px 16px 24px; }
 
-    .stat-box{ min-width: 110px; padding: 12px 16px; }
+    .stat-box{ min-width: 100px; padding: 10px 14px; }
+
+    main{ padding: 20px 12px 36px; }
+
+    .card-header{ padding: 14px 16px; }
+    .card-header .anchor-link{ display: none; }
+    .card-desc{ padding: 12px 16px 0; }
+    .card-body{ padding: 4px 16px 16px; }
+    .db-tags{ padding: 12px 16px 14px; }
+    .restrictions-box{ margin: 4px 16px 12px; padding: 10px 12px; }
+
+    code{ font-size: 0.78rem; padding: 3px 10px 3px 8px; border-radius: 16px; }
+    code::after{ width: 15px; height: 15px; margin-left: 3px; }
+    code.copied::after{ width: 15px; height: 15px; }
+
+    #search-wrap{ margin-top: -10px; padding: 0 12px; }
+    #search{ padding: 10px 14px 10px 44px; font-size: 0.88rem; }
+    #search-wrap svg{ left: 22px; width: 14px; height: 14px; }
+
+    nav.topnav{ padding: 0 6px; gap: 0; }
+    nav.topnav .brand{ font-size: 0.78rem; padding: 6px 8px 6px 2px; }
+    nav.topnav a.navlink{ font-size: 0.73rem; padding: 8px 7px; }
+
+    td{ font-size: 0.84rem; }
+    .badge{ font-size: 0.58rem; padding: 1px 7px; }
+
+    #scroll-top{
+      right: 14px;
+      bottom: 60px;
+      width: 38px;
+      height: 38px;
+      font-size: 1rem;
+    }
+    .kbd-hint{ display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    .card{ opacity: 1; transform: none; }
+    html{ scroll-behavior: auto; }
+    #progress-bar{ display: none; }
   }
 </style>
 </head>
 <body>
 
-<nav class="topnav" id="topnav">
+<div id="progress-bar" role="none"></div>
+
+<nav class="topnav" id="topnav" role="navigation" aria-label="Навигация по плагинам">
   <span class="brand">🧩 Немуся</span>
   <a class="navlink" href="#fun" data-target="fun">🎲 Fun</a>
   <a class="navlink" href="#reputation" data-target="reputation">⭐ Reputation</a>
@@ -480,10 +803,10 @@
   <h1>🧩 Плагины Немесис</h1>
   <div class="subtitle">Plugin System v2</div>
   <div class="stats">
-    <div class="stat-box"><div class="num">6</div><div class="label">плагинов</div></div>
-    <div class="stat-box"><div class="num">60+</div><div class="label">команд</div></div>
-    <div class="stat-box"><div class="num">15</div><div class="label">таблиц БД</div></div>
-    <div class="stat-box"><div class="num">8</div><div class="label">дк-ограничений</div></div>
+    <div class="stat-box"><div class="num" data-count="6">0</div><div class="label">плагинов</div></div>
+    <div class="stat-box"><div class="num" data-count="60">0</div><div class="label">команд</div></div>
+    <div class="stat-box"><div class="num" data-count="15">0</div><div class="label">таблиц БД</div></div>
+    <div class="stat-box"><div class="num" data-count="8">0</div><div class="label">дк-ограничений</div></div>
   </div>
 </header>
 
@@ -504,7 +827,7 @@
   <!-- 1. FUN -->
   <section class="card" id="fun">
     <div class="card-header">
-      <h2>🎲 Fun</h2>
+      <h2>🎲 Fun <a class="anchor-link" href="#fun" title="Скопировать ссылку">#</a></h2>
       <span class="version">v1.0.0</span>
       <span class="badge badge-r0">все команды 0+</span>
     </div>
@@ -540,18 +863,18 @@
   <!-- 2. REPUTATION -->
   <section class="card" id="reputation">
     <div class="card-header">
-      <h2>⭐ Reputation</h2>
+      <h2>⭐ Reputation <a class="anchor-link" href="#reputation" title="Скопировать ссылку">#</a></h2>
       <span class="version">v1.0.0</span>
       <span class="badge badge-r0">почти всё 0+</span>
     </div>
-    <div class="card-desc">Система рейтинга, звёзд и плюсования. Автоматический налог: −5% рейтинга каждые 3 дня, −1% монет каждые 2 дня.</div>
+    <div class="card-desc">Система рейтинга, звёзд и плюсования. Автоматический налог: −5% рейтинга каждые 3 дня.</div>
     <div class="card-body">
       <table>
         <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
         <tbody>
           <tr><td class="cmd-col" data-label="Команда"><code>+число</code> (в ответ)</td><td data-label="Описание">Повысить репутацию. Макс. значение зависит от ранга пользователя (ранг 0=1, 1=3, 2=5, 3=10, 4=20, 5=50)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
           <tr><td class="cmd-col" data-label="Команда"><code>-число</code> (в ответ)</td><td data-label="Описание">Снизить репутацию</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
-          <tr><td class="cmd-col" data-label="Команда"><code>*число</code> / <code>^число</code> (в ответ)</td><td data-label="Описание">Начислить звёздные монеты</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>*число</code> / <code>^число</code> (в ответ)</td><td data-label="Описание">Начислить звёзды</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
           <tr><td class="cmd-col" data-label="Команда"><code>лайк, респект, F, уважение, увожение, жиза, жыза, плюс, красавчик, справедливо, meine respektierung</code> (в ответ)</td><td data-label="Описание">Синонимы +1 к репутации</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
           <tr><td class="cmd-col" data-label="Команда"><code>Рейтинг</code></td><td data-label="Описание">Топ-10 рейтинга чата</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
           <tr><td class="cmd-col" data-label="Команда"><code>Звёздность @user / !зв @user / звездность @user</code></td><td data-label="Описание">Звёздный уровень пользователя</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
@@ -571,7 +894,7 @@
   <!-- 3. AWARDS -->
   <section class="card" id="awards">
     <div class="card-header">
-      <h2>🏅 Awards</h2>
+      <h2>🏅 Awards <a class="anchor-link" href="#awards" title="Скопировать ссылку">#</a></h2>
       <span class="version">v1.0.0</span>
     </div>
     <div class="card-desc">Система наград и медалей со степенями 1–8. Каждый ранг имеет максимальную степень: ранг 0=0, 1=1, 2=2, 3=4, 4=6, 5=8. Поддержка временных наград с автозапуском таймера.</div>
@@ -643,7 +966,7 @@
   <!-- 4. BOOKMARKS -->
   <section class="card" id="bookmarks">
     <div class="card-header">
-      <h2>🔖 Bookmarks</h2>
+      <h2>🔖 Bookmarks <a class="anchor-link" href="#bookmarks" title="Скопировать ссылку">#</a></h2>
       <span class="version">v1.0.0</span>
     </div>
     <div class="card-desc">Чатбук — система закладок на сообщения. Любой участник может добавлять, просматривать. Модерация через кладменов и дк-ограничения.</div>
@@ -664,27 +987,27 @@
           <tr>
             <td class="cmd-col" data-label="Команда"><code>+Закладка название</code> (в ответ)</td>
             <td data-label="Описание">Закладка на сообщение, на которое отвечаете</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>Закладка N</code></td>
             <td data-label="Описание">Показать закладку с ссылкой на исходное сообщение</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>Чатбук [стр]</code></td>
             <td data-label="Описание">Список всех закладок чата (по 10 на странице)</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>Мои закладки [стр]</code></td>
             <td data-label="Описание">Свои закладки</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>Закладки @user [стр]</code></td>
             <td data-label="Описание">Закладки пользователя</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>Удалить закладку N / -закладка N</code></td>
@@ -735,7 +1058,7 @@
   <!-- 5. PROFILE -->
   <section class="card" id="profile">
     <div class="card-header">
-      <h2>🪪 Profile</h2>
+      <h2>🪪 Profile <a class="anchor-link" href="#profile" title="Скопировать ссылку">#</a></h2>
       <span class="version">v1.0.0</span>
     </div>
     <div class="card-desc">Анкета пользователя, карточка, описание, никнейм, звание, девиз, гражданство, ачивки, подписки. Некоторые поля глобальные (пол, город, др, описание, девиз, ачивки, подписки), некоторые per-chat (анкета, ник, звание, гражданство).</div>
@@ -748,12 +1071,12 @@
           <tr>
             <td class="cmd-col" data-label="Команда"><code>Моя анкета / Анкета @user</code></td>
             <td data-label="Описание">Просмотр анкеты</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>+Анкета / -Анкета</code></td>
             <td data-label="Описание">Включить/выключить видимость анкеты</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr><td class="cmd-col" data-label="Команда"><code>Мой пол м|ж|др</code></td><td data-label="Описание">Установить пол</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
           <tr><td class="cmd-col" data-label="Команда"><code>-Мой пол</code></td><td data-label="Описание">Удалить пол</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
@@ -771,111 +1094,111 @@
           <tr>
             <td class="cmd-col" data-label="Команда"><code>Кто я / !роль / профиль / хто я</code></td>
             <td data-label="Описание">Своя карточка с ником, званием, гражданством, полом, городом, ДР, девизом, рейтингом, звёздами, подписчиками</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>Кто ты @user / Профиль @user</code></td>
             <td data-label="Описание">Карточка пользователя</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>Моя стата</code></td>
-            <td data-label="Описание">Статистика: рейтинг, монеты, звёзды, варны, подписчики, подписки, ачивки</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td data-label="Описание">Статистика: рейтинг, звёзды, варны, подписчики, подписки, ачивки</td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
         </tbody>
       </table>
 
-      <h3 class="subsection">📝 Описание <span style="color:var(--muted); font-size:0.8rem; font-weight:400;">(макс. 3800 символов)</span></h3>
+      <h3 class="subsection">📝 Описание <span style="color:var(--muted); font-size:0.78rem; font-weight:400;">(макс. 3800 символов)</span></h3>
       <table>
         <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
         <tbody>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>О себе ↵ текст</code></td>
             <td data-label="Описание">Установить описание (enter обязателен)</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>-О себе</code></td>
             <td data-label="Описание">Удалить описание</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>Описание @user</code></td>
             <td data-label="Описание">Показать описание пользователя</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr><td class="cmd-col" data-label="Команда"><code>!Назначить описание @user ↵ текст</code></td><td data-label="Описание">Установить описание пользователю</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
           <tr><td class="cmd-col" data-label="Команда"><code>!Удалить описание @user</code></td><td data-label="Описание">Удалить описание пользователя</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
         </tbody>
       </table>
 
-      <h3 class="subsection">📛 Никнейм <span style="color:var(--muted); font-size:0.8rem; font-weight:400;">(макс. 30 символов)</span></h3>
+      <h3 class="subsection">📛 Никнейм <span style="color:var(--muted); font-size:0.78rem; font-weight:400;">(макс. 30 символов)</span></h3>
       <table>
         <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
         <tbody>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>+Ник текст / !ник текст</code></td>
             <td data-label="Описание">Установить ник в чате</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>Ник / Ник @user</code></td>
             <td data-label="Описание">Показать ник</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>Ник удалить / -ник</code></td>
             <td data-label="Описание">Удалить ник</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr><td class="cmd-col" data-label="Команда"><code>!Назначить ник @user ↵ текст</code></td><td data-label="Описание">Установить ник пользователю</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
           <tr><td class="cmd-col" data-label="Команда"><code>!Удалить ник @user</code></td><td data-label="Описание">Удалить ник пользователя</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
         </tbody>
       </table>
 
-      <h3 class="subsection">🎖️ Звание <span style="color:var(--muted); font-size:0.8rem; font-weight:400;">(макс. 30 символов)</span></h3>
+      <h3 class="subsection">🎖️ Звание <span style="color:var(--muted); font-size:0.78rem; font-weight:400;">(макс. 30 символов)</span></h3>
       <table>
         <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
         <tbody>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>+Звание текст / !звание текст</code></td>
             <td data-label="Описание">Установить звание</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>Звание / Звание @user</code></td>
             <td data-label="Описание">Показать звание</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>Звание удалить / -звание</code></td>
             <td data-label="Описание">Удалить звание</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr><td class="cmd-col" data-label="Команда"><code>!Назначить звание @user ↵ текст</code></td><td data-label="Описание">Установить звание пользователю</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
           <tr><td class="cmd-col" data-label="Команда"><code>!Удалить звание @user</code></td><td data-label="Описание">Удалить звание пользователя</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
         </tbody>
       </table>
 
-      <h3 class="subsection">💬 Девиз <span style="color:var(--muted); font-size:0.8rem; font-weight:400;">(макс. 100 символов)</span></h3>
+      <h3 class="subsection">💬 Девиз <span style="color:var(--muted); font-size:0.78rem; font-weight:400;">(макс. 100 символов)</span></h3>
       <table>
         <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
         <tbody>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>+Девиз текст</code></td>
             <td data-label="Описание">Установить девиз (отображается в рейтингах)</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>-Девиз</code></td>
             <td data-label="Описание">Удалить девиз</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>!Девиз</code></td>
             <td data-label="Описание">Показать свой девиз</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
         </tbody>
       </table>
@@ -887,12 +1210,12 @@
           <tr>
             <td class="cmd-col" data-label="Команда"><code>+Гражданство</code></td>
             <td data-label="Описание">Получить гражданство чата (значок 🏡 в статистике)</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>Все граждане / кто гражданин / кто граждане</code></td>
             <td data-label="Описание">Список граждан чата</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
         </tbody>
       </table>
@@ -907,7 +1230,7 @@
         </tbody>
       </table>
 
-      <h3 class="subsection">📡 Подписки <span style="color:var(--muted); font-size:0.8rem; font-weight:400;">(макс. 50 подписок, призыв: VIP 120 / обычный 20)</span></h3>
+      <h3 class="subsection">📡 Подписки <span style="color:var(--muted); font-size:0.78rem; font-weight:400;">(макс. 50 подписок, призыв: VIP 120 / обычный 20)</span></h3>
       <table>
         <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
         <tbody>
@@ -929,12 +1252,12 @@
           <tr>
             <td class="cmd-col" data-label="Команда"><code>!Регистрация @user / !рег @user</code></td>
             <td data-label="Описание">Дата регистрации во вселенной Немесис</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
           <tr>
             <td class="cmd-col" data-label="Команда"><code>!Ид @user / !id @user</code></td>
             <td data-label="Описание">Цифровой ID пользователя</td>
-            <td class="access-col" data-label="Доступ"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></td>
+            <td class="access-col" data-label="Доступ"><div class="access-stack"><span class="badge badge-dk">дк</span><span class="access-note">0+ если не задан</span></div></td>
           </tr>
         </tbody>
       </table>
@@ -971,7 +1294,7 @@
   <!-- 6. MENTIONS -->
   <section class="card" id="mentions">
     <div class="card-header">
-      <h2>📣 Mentions</h2>
+      <h2>📣 Mentions <a class="anchor-link" href="#mentions" title="Скопировать ссылку">#</a></h2>
       <span class="version">v1.0.0</span>
     </div>
     <div class="card-desc">Команды массовых упоминаний. Батчевая отправка по 10 упоминаний с задержкой 0.5с, макс. 50 за вызов. Автоудаление команды.</div>
@@ -1018,43 +1341,138 @@
   <span class="brand">Nemesis Plugin System</span>
 </footer>
 
-<div id="copy-toast"><span class="tick">✓</span><span id="copy-toast-text">Скопировано</span></div>
+<button id="scroll-top" aria-label="Наверх">↑</button>
+<div class="kbd-hint" id="kbd-hint">поиск: <kbd>/</kbd><br>сброс: <kbd>Esc</kbd></div>
+
+<div id="copy-toast"><span class="icon">✓</span><span id="copy-toast-text">Скопировано</span></div>
+
+<div class="copy-tip" id="copy-tip"></div>
 
 <script>
-  // Click-to-copy for command <code> tags
-  const toast = document.getElementById('copy-toast');
-  const toastText = document.getElementById('copy-toast-text');
-  let toastTimer = null;
+  /* ————— COUNTERS ————— */
+  function animateCounters(){
+    var nums = document.querySelectorAll('.stat-box .num[data-count]');
+    nums.forEach(function(el){
+      var target = parseInt(el.getAttribute('data-count'), 10);
+      var duration = 900;
+      var start = performance.now();
+      function tick(now){
+        var p = Math.min((now - start) / duration, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target);
+        if(p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
 
-  document.addEventListener('click', function(e){
-    const codeEl = e.target.closest('code');
-    if(!codeEl || !codeEl.closest('main')) return;
+  /* ————— CARD FADE-IN ————— */
+  function observeCards(){
+    var cards = document.querySelectorAll('main .card');
+    if(!cards.length) return;
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('card-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -40px 0px', threshold: 0.05 });
+    cards.forEach(function(c){ obs.observe(c); });
+  }
 
-    const raw = codeEl.textContent.replace(/\s*📋\s*$/,'').trim();
+  /* ————— SCROLL PROGRESS ————— */
+  function setupProgressBar(){
+    var bar = document.getElementById('progress-bar');
+    if(!bar) return;
+    window.addEventListener('scroll', function(){
+      var scrollTop = window.scrollY;
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      bar.style.width = pct + '%';
+    }, { passive: true });
+  }
 
-    const doFeedback = function(){
-      codeEl.classList.add('copied');
-      setTimeout(function(){ codeEl.classList.remove('copied'); }, 1000);
+  /* ————— NAV SCROLLSPY ————— */
+  function setupScrollspy(){
+    var sections = document.querySelectorAll('main .card[id]');
+    var navLinks = document.querySelectorAll('.navlink');
+    if(!sections.length || !navLinks.length) return;
 
-      toastText.textContent = 'Скопировано: ' + raw;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1600);
-    };
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          navLinks.forEach(function(link){ link.classList.remove('active'); });
+          var active = document.querySelector('.navlink[data-target="' + entry.target.id + '"]');
+          if(active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
 
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(raw).then(doFeedback).catch(function(){
+    sections.forEach(function(s){ obs.observe(s); });
+
+    function setFromHash(){
+      var hash = window.location.hash.replace('#','');
+      if(hash){
+        navLinks.forEach(function(l){ l.classList.remove('active'); });
+        var match = document.querySelector('.navlink[data-target="' + hash + '"]');
+        if(match) match.classList.add('active');
+      }
+    }
+    setFromHash();
+    window.addEventListener('hashchange', setFromHash);
+  }
+
+  /* ————— CLICK-TO-COPY ————— */
+  function setupCopy(){
+    var toast = document.getElementById('copy-toast');
+    var toastText = document.getElementById('copy-toast-text');
+    var tip = document.getElementById('copy-tip');
+    if(!toast) return;
+    var toastTimer = null;
+    var tipTimer = null;
+
+    document.addEventListener('click', function(e){
+      var codeEl = e.target.closest('code');
+      if(!codeEl || !codeEl.closest('main')) return;
+
+      var raw = codeEl.textContent.replace(/\s*📋\s*$/, '').trim();
+
+      function doFeedback(){
+        /* inline tooltip */
+        clearTimeout(tipTimer);
+        var rect = codeEl.getBoundingClientRect();
+        tip.textContent = '✓ Скопировано';
+        tip.style.left = (rect.left + rect.width / 2) + 'px';
+        tip.style.top = (rect.top - 8) + 'px';
+        tip.classList.add('show');
+        tipTimer = setTimeout(function(){ tip.classList.remove('show'); }, 1200);
+
+        /* code flash */
+        codeEl.classList.add('copied');
+        setTimeout(function(){ codeEl.classList.remove('copied'); }, 900);
+
+        /* bottom toast */
+        toastText.textContent = 'Скопировано: ' + raw;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1600);
+      }
+
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(raw).then(doFeedback).catch(function(){
+          fallbackCopy(raw);
+          doFeedback();
+        });
+      } else {
         fallbackCopy(raw);
         doFeedback();
-      });
-    } else {
-      fallbackCopy(raw);
-      doFeedback();
-    }
-  });
+      }
+    });
+  }
 
   function fallbackCopy(text){
-    const ta = document.createElement('textarea');
+    var ta = document.createElement('textarea');
     ta.value = text;
     ta.style.position = 'fixed';
     ta.style.opacity = '0';
@@ -1064,21 +1482,126 @@
     document.body.removeChild(ta);
   }
 
-  // Scrollspy for nav highlighting
-  const sections = document.querySelectorAll('main .card[id]');
-  const navLinks = document.querySelectorAll('.navlink');
+  /* ————— SCROLL TO TOP ————— */
+  function setupScrollTop(){
+    var btn = document.getElementById('scroll-top');
+    var hint = document.getElementById('kbd-hint');
+    if(!btn) return;
 
-  const observer = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(entry.isIntersecting){
-        navLinks.forEach(function(link){ link.classList.remove('active'); });
-        const active = document.querySelector('.navlink[data-target="' + entry.target.id + '"]');
-        if(active) active.classList.add('active');
+    var ticking = false;
+    window.addEventListener('scroll', function(){
+      if(!ticking){
+        requestAnimationFrame(function(){
+          var show = window.scrollY > 400;
+          btn.classList.toggle('visible', show);
+          if(hint) hint.classList.toggle('visible', show);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    btn.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ————— SEARCH ————— */
+  function setupSearch(){
+    var input = document.getElementById('search');
+    var clear = document.getElementById('search-clear');
+    var empty = document.querySelector('.search-empty');
+    if(!input) return;
+
+    var allCommands = [];
+    var codeTags = document.querySelectorAll('main .card code');
+    codeTags.forEach(function(code){
+      var text = code.textContent.replace(/\s*📋\s*$/, '').trim();
+      if(text && text.length < 80){
+        allCommands.push({ el: code, text: text.toLowerCase() });
       }
     });
-  }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
 
-  sections.forEach(function(s){ observer.observe(s); });
+    function filter(val){
+      var q = val.toLowerCase().trim();
+      var cardBodies = document.querySelectorAll('main .card');
+      var totalVisible = 0;
+
+      cardBodies.forEach(function(body){
+        var codes = body.querySelectorAll('code');
+        var visible = !q;
+        if(!visible){
+          codes.forEach(function(c){
+            var t = c.textContent.replace(/\s*📋\s*$/, '').trim().toLowerCase();
+            if(t.indexOf(q) !== -1) visible = true;
+          });
+          /* also search within table td[data-label="Описание"] */
+          if(!visible){
+            var descs = body.querySelectorAll('td[data-label="Описание"]');
+            descs.forEach(function(d){
+              if(d.textContent.toLowerCase().indexOf(q) !== -1) visible = true;
+            });
+          }
+        }
+        body.style.display = visible ? '' : 'none';
+        if(visible) totalVisible++;
+      });
+
+      if(empty){
+        empty.classList.toggle('show', totalVisible === 0 && q.length > 0);
+      }
+      if(clear) clear.classList.toggle('visible', q.length > 0);
+    }
+
+    input.addEventListener('input', function(){ filter(this.value); });
+
+    if(clear){
+      clear.addEventListener('click', function(){
+        input.value = '';
+        filter('');
+        input.focus();
+      });
+    }
+
+    /* keyboard shortcuts */
+    document.addEventListener('keydown', function(e){
+      /* / to focus */
+      if(e.key === '/' && !e.ctrlKey && !e.metaKey && document.activeElement !== input){
+        e.preventDefault();
+        input.focus();
+      }
+      /* Esc to blur + reset */
+      if(e.key === 'Escape' && document.activeElement === input){
+        input.blur();
+        input.value = '';
+        filter('');
+        if(clear) clear.classList.remove('visible');
+      }
+    });
+  }
+
+  /* ————— NAV HORIZONTAL SCROLL ————— */
+  function setupNavWheel(){
+    var nav = document.getElementById('topnav');
+    if(!nav) return;
+    nav.addEventListener('wheel', function(e){
+      var delta = e.deltaY || e.deltaX;
+      nav.scrollLeft += delta;
+      e.preventDefault();
+    }, { passive: false });
+  }
+
+  /* ————— INIT ————— */
+  document.addEventListener('DOMContentLoaded', function(){
+    animateCounters();
+    observeCards();
+    setupProgressBar();
+    setupScrollspy();
+    setupCopy();
+    setupScrollTop();
+    setupSearch();
+    setupNavWheel();
+  });
 </script>
 
 </body>
