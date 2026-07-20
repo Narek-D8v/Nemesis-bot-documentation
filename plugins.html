@@ -797,14 +797,15 @@
   <a class="navlink" href="#bookmarks" data-target="bookmarks">🔖 Bookmarks</a>
   <a class="navlink" href="#profile" data-target="profile">🪪 Profile</a>
   <a class="navlink" href="#mentions" data-target="mentions">📣 Mentions</a>
+  <a class="navlink" href="#media" data-target="media">🎨 Media</a>
 </nav>
 
 <header>
   <h1>🧩 Плагины Немесис</h1>
   <div class="subtitle">Plugin System v2</div>
   <div class="stats">
-    <div class="stat-box"><div class="num" data-count="6">0</div><div class="label">плагинов</div></div>
-    <div class="stat-box"><div class="num" data-count="60">0</div><div class="label">команд</div></div>
+    <div class="stat-box"><div class="num" data-count="7">0</div><div class="label">плагинов</div></div>
+    <div class="stat-box"><div class="num" data-count="70">0</div><div class="label">команд</div></div>
     <div class="stat-box"><div class="num" data-count="15">0</div><div class="label">таблиц БД</div></div>
     <div class="stat-box"><div class="num" data-count="8">0</div><div class="label">дк-ограничений</div></div>
   </div>
@@ -1332,6 +1333,33 @@
     </div>
     <div class="db-tags">
       <span class="tag tag-db">📦 mention_restrictions</span>
+    </div>
+  </section>
+
+  <!-- 7. MEDIA -->
+  <section class="card" id="media">
+    <div class="card-header">
+      <h2>🎨 Media <a class="anchor-link" href="#media" title="Скопировать ссылку">#</a></h2>
+      <span class="version">v1.0.0</span>
+      <span class="badge badge-r0">все команды 0+</span>
+    </div>
+    <div class="card-desc">Обработка изображений и видео. Все команды работают <strong>только</strong> как ответ на фото/видео. Использует Pillow для изображений, ffmpeg для видео.</div>
+    <div class="card-body">
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr><td class="cmd-col" data-label="Команда"><code>.кружок</code> (в ответ на видео)</td><td data-label="Описание">Конвертирует видео в видеокружок (макс. 60 сек)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>.чб</code> (в ответ на фото)</td><td data-label="Описание">Делает фотографию чёрно-белой</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>.ацифруй [символы]</code> (в ответ на фото)</td><td data-label="Описание">Оцифровывает фото из символов. По умолчанию: <code>01</code>. Можно указать свои символы, например <code>.ацифруй █▓▒░</code></td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>.линии</code> (в ответ на фото)</td><td data-label="Описание">Делает из фотографии контурный рисунок (50+ линий)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>.зерк</code> (в ответ на фото)</td><td data-label="Описание">Отзеркаливает фотографию по горизонтали</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>.пиксель</code> (в ответ на фото)</td><td data-label="Описание">Делает фотографию пиксельной (блок 16×16)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>.негатив</code> (в ответ на фото)</td><td data-label="Описание">Применяет эффект негатива (инверсия цветов)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>.полоски</code> (в ответ на фото)</td><td data-label="Описание">Добавляет эффект мерцающих сканирующих полос</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>.тр</code> (в ответ на фото)</td><td data-label="Описание">Эффект Triggered: красный overlay + тряска изображения</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>.дм [текст]</code> (в ответ на фото)</td><td data-label="Описание">Создаёт демотиватор: фото в рамке на чёрном фоне с подписью. Текст опционален</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
