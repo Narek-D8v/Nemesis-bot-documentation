@@ -798,14 +798,15 @@
   <a class="navlink" href="#profile" data-target="profile">🪪 Profile</a>
   <a class="navlink" href="#mentions" data-target="mentions">📣 Mentions</a>
   <a class="navlink" href="#media" data-target="media">🎨 Media</a>
+  <a class="navlink" href="#ai-chat" data-target="ai-chat">🤖 AI Chat</a>
 </nav>
 
 <header>
   <h1>🧩 Плагины Немесис</h1>
   <div class="subtitle">Plugin System v2</div>
   <div class="stats">
-    <div class="stat-box"><div class="num" data-count="7">0</div><div class="label">плагинов</div></div>
-    <div class="stat-box"><div class="num" data-count="75">0</div><div class="label">команд</div></div>
+    <div class="stat-box"><div class="num" data-count="8">0</div><div class="label">плагинов</div></div>
+    <div class="stat-box"><div class="num" data-count="78">0</div><div class="label">команд</div></div>
     <div class="stat-box"><div class="num" data-count="20">0</div><div class="label">таблиц БД</div></div>
     <div class="stat-box"><div class="num" data-count="8">0</div><div class="label">дк-ограничений</div></div>
   </div>
@@ -1368,6 +1369,26 @@
           <tr><td class="cmd-col" data-label="Команда"><code>.полоски</code> (в ответ на фото)</td><td data-label="Описание">Добавляет эффект мерцающих сканирующих полос</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
           <tr><td class="cmd-col" data-label="Команда"><code>.тр</code> (в ответ на фото)</td><td data-label="Описание">Эффект Triggered: красный overlay + тряска изображения</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
           <tr><td class="cmd-col" data-label="Команда"><code>.дм [текст]</code> (в ответ на фото)</td><td data-label="Описание">Создаёт демотиватор: фото в рамке на чёрном фоне с подписью. Текст опционален</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 8. AI CHAT -->
+  <section class="card" id="ai-chat">
+    <div class="card-header">
+      <h2>🤖 AI Chat <a class="anchor-link" href="#ai-chat" title="Скопировать ссылку">#</a></h2>
+      <span class="version">v1.0.0</span>
+      <span class="badge badge-r0">премиум</span>
+    </div>
+    <div class="card-desc">Общение с AI через OpenRouter. Поддерживает контекст диалога, автоответ при ответе боту. <strong>Доступно только с премиумом</strong> (групповым или личным).</div>
+    <div class="card-body">
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr><td class="cmd-col" data-label="Команда"><code>!спроси текст</code></td><td data-label="Описание">Задать вопрос AI (контекст 20 сообщений, кулдаун 5с, макс. 20/день)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">премиум</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!забудь</code></td><td data-label="Описание">Сбросить историю диалога</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">премиум</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!режим</code></td><td data-label="Описание">Вкл/выкл автоответ AI при ответе на сообщения бота</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">премиум</span></td></tr>
         </tbody>
       </table>
     </div>
