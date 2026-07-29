@@ -797,17 +797,18 @@
   <a class="navlink" href="#bookmarks" data-target="bookmarks">🔖 Bookmarks</a>
   <a class="navlink" href="#profile" data-target="profile">🪪 Profile</a>
   <a class="navlink" href="#mentions" data-target="mentions">📣 Mentions</a>
-  <a class="navlink" href="#media" data-target="media">🎨 Media</a>
+   <a class="navlink" href="#media" data-target="media">🎨 Media</a>
   <a class="navlink" href="#ai-chat" data-target="ai-chat">🤖 AI Chat</a>
+  <a class="navlink" href="#group-tools" data-target="group-tools">⚙️ Group Tools</a>
 </nav>
 
 <header>
   <h1>🧩 Плагины Немесис</h1>
   <div class="subtitle">Plugin System v2</div>
   <div class="stats">
-    <div class="stat-box"><div class="num" data-count="8">0</div><div class="label">плагинов</div></div>
-    <div class="stat-box"><div class="num" data-count="78">0</div><div class="label">команд</div></div>
-    <div class="stat-box"><div class="num" data-count="20">0</div><div class="label">таблиц БД</div></div>
+    <div class="stat-box"><div class="num" data-count="9">0</div><div class="label">плагинов</div></div>
+    <div class="stat-box"><div class="num" data-count="111">0</div><div class="label">команд</div></div>
+    <div class="stat-box"><div class="num" data-count="25">0</div><div class="label">таблиц БД</div></div>
     <div class="stat-box"><div class="num" data-count="8">0</div><div class="label">дк-ограничений</div></div>
   </div>
 </header>
@@ -1391,6 +1392,136 @@
           <tr><td class="cmd-col" data-label="Команда"><code>!режим</code></td><td data-label="Описание">Вкл/выкл автоответ AI при ответе на сообщения бота</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">премиум</span></td></tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- 9. GROUP TOOLS -->
+  <section class="card" id="group-tools">
+    <div class="card-header">
+      <h2>⚙️ Group Tools <a class="anchor-link" href="#group-tools" title="Скопировать ссылку">#</a></h2>
+      <span class="version">v1.0.0</span>
+    </div>
+    <div class="card-desc">Инструменты управления группой: правила, кастомное приветствие с переменными, автокик, блокировка чата/топика, управление ТГ-администраторами, теги, блокировка каналов, уведомления о входах/выходах, минрег, автозаявки.</div>
+    <div class="card-body">
+
+      <h3 class="subsection">📜 Правила</h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr><td class="cmd-col" data-label="Команда"><code>+Правила ↵ текст</code></td><td data-label="Описание">Установить правила чата</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-Правила</code></td><td data-label="Описание">Удалить правила</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Правила</code></td><td data-label="Описание">Показать правила</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection">👋 Приветствие</h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr><td class="cmd-col" data-label="Команда"><code>+Приветствие ↵ текст</code></td><td data-label="Описание">Установить приветствие. Поддерживает переменные: {имя}, {username}, {ж|текст1|текст2}</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-Приветствие</code></td><td data-label="Описание">Выключить приветствие</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Приветствие</code></td><td data-label="Описание">Показать текущее приветствие</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection">🔄 Автокик</h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr><td class="cmd-col" data-label="Команда"><code>+Автокик</code></td><td data-label="Описание">Включить автокик (3 выхода за 60 мин → кик)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>+Автокик N M кик/бан</code></td><td data-label="Описание">Автокик с параметрами: N выходов за M минут → кик или бан</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-Автокик</code></td><td data-label="Описание">Выключить автокик</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>+Автокик молчунов N</code></td><td data-label="Описание">Кик участников без сообщений N дней (фоновая проверка раз в час)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-Автокик молчунов</code></td><td data-label="Описание">Выключить автокик молчунов</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection">🔒 Чат / Топик</h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr><td class="cmd-col" data-label="Команда"><code>+Чат</code></td><td data-label="Описание">Открыть чат (все могут писать)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-Чат</code></td><td data-label="Описание">Закрыть чат (только админы могут писать)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>+Топик</code></td><td data-label="Описание">Открыть топик</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-Топик</code></td><td data-label="Описание">Закрыть топик</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection">👤 ТГ-администраторы</h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr><td class="cmd-col" data-label="Команда"><code>+Тг админ [должность] {ссылка}</code></td><td data-label="Описание">Назначить пользователя администратором чата с указанной должностью</td><td class="access-col" data-label="Доступ"><span class="badge badge-r5">5+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-Тг админ {ссылка}</code></td><td data-label="Описание">Снять права администратора</td><td class="access-col" data-label="Доступ"><span class="badge badge-r5">5+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Тг права {ссылка}</code></td><td data-label="Описание">Показать права администратора</td><td class="access-col" data-label="Доступ"><span class="badge badge-r5">5+</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection">🏷️ Теги</h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr><td class="cmd-col" data-label="Команда"><code>+Тг тег текст {ссылка}</code></td><td data-label="Описание">Установить тег (макс. 16 символов)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-Тг тег {ссылка}</code></td><td data-label="Описание">Удалить тег пользователя</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection">📢 Каналы</h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr><td class="cmd-col" data-label="Команда"><code>+Каналы</code></td><td data-label="Описание">Разрешить сообщения от каналов</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-Каналы</code></td><td data-label="Описание">Заблокировать сообщения от каналов</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection">🚪 Входы / Выходы</h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr><td class="cmd-col" data-label="Команда"><code>+Входы</code></td><td data-label="Описание">Включить уведомления о входах</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-Входы</code></td><td data-label="Описание">Выключить уведомления о входах</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>+Выходы</code></td><td data-label="Описание">Включить уведомления о выходах</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>+Выходы N</code></td><td data-label="Описание">Уведомлять о выходе только если участник написал >N сообщений</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-Выходы</code></td><td data-label="Описание">Выключить уведомления о выходах</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection">📅 Минрег</h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr><td class="cmd-col" data-label="Команда"><code>+Минрег N</code></td><td data-label="Описание">Установить минимальный срок регистрации в боте (N дней). Новые участники кикаются</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-Минрег</code></td><td data-label="Описание">Отключить проверку регистрации</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Минрег</code></td><td data-label="Описание">Показать текущие настройки</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection">✅ Автозаявки</h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr><td class="cmd-col" data-label="Команда"><code>+Автозаявки</code></td><td data-label="Описание">Включить автоматическое принятие заявок на вступление</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-Автозаявки</code></td><td data-label="Описание">Выключить автозаявки</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Автозаявки</code></td><td data-label="Описание">Показать статус</td><td class="access-col" data-label="Доступ"><span class="badge badge-r2">2+</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subsection">🔍 Проверка в чате</h3>
+      <table>
+        <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
+        <tbody>
+          <tr><td class="cmd-col" data-label="Команда"><code>Проверить в чате {ссылка}</code></td><td data-label="Описание">Проверить, присутствует ли пользователь в чате</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+        </tbody>
+      </table>
+
+    </div>
+    <div class="db-tags">
+      <span class="tag tag-db">📦 group_rules</span>
+      <span class="tag tag-db">📦 group_tags</span>
+      <span class="tag tag-db">📦 user_first_seen</span>
+      <span class="tag tag-db">📦 auto_join_requests</span>
+      <span class="tag tag-db">📦 group_tools_config</span>
     </div>
   </section>
 
