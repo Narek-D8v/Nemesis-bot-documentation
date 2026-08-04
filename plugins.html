@@ -269,6 +269,111 @@
     letter-spacing: 0.5px;
   }
 
+  .stat-box.is-clickable{
+    cursor: pointer;
+  }
+
+  /* ——— COMMANDS MODAL ——— */
+  .modal-overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+  .modal-overlay.show{
+    opacity: 1;
+    visibility: visible;
+  }
+  .modal{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm, 12px);
+    max-width: 860px;
+    width: 100%;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(12px);
+    transition: transform 0.25s cubic-bezier(0.16,1,0.3,1);
+  }
+  .modal-overlay.show .modal{ transform: translateY(0); }
+  .modal-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-header h3{
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .modal-close{
+    background: var(--hover, rgba(88,166,255,0.1));
+    border: none;
+    color: var(--text);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+  .modal-search{
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-search input{
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg, rgba(255,255,255,0.04));
+    color: var(--text);
+    font-size: 0.95rem;
+    outline: none;
+  }
+  .modal-list{
+    overflow-y: auto;
+    padding: 8px 0;
+    flex: 1;
+  }
+  .modal-item{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 22px;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+  }
+  .modal-item code{
+    background: var(--hover, rgba(88,166,255,0.1));
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+  }
+  .modal-item-desc{
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-align: right;
+  }
+  .modal-empty{
+    display: none;
+    padding: 26px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .modal-empty.show{ display: block; }
+
   /* ——— LEGEND ——— */
   .legend{
     max-width: 1000px;
@@ -807,7 +912,7 @@
   <div class="subtitle">Plugin System v2</div>
   <div class="stats">
     <div class="stat-box"><div class="num" data-count="9">0</div><div class="label">плагинов</div></div>
-    <div class="stat-box"><div class="num" data-count="112">0</div><div class="label">команд</div></div>
+    <div class="stat-box is-clickable" id="commands-stat"><div class="num" data-count="113">0</div><div class="label">команд</div></div>
     <div class="stat-box"><div class="num" data-count="25">0</div><div class="label">таблиц БД</div></div>
     <div class="stat-box"><div class="num" data-count="8">0</div><div class="label">дк-ограничений</div></div>
   </div>
@@ -861,6 +966,8 @@
           <tr><td class="cmd-col" data-label="Команда"><code>моя философия</code></td><td data-label="Описание">Случайное философское течение с описанием (раз в 12ч)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
           <tr><td class="cmd-col" data-label="Команда"><code>моя душа</code></td><td data-label="Описание">Случайная душа с картинкой и описанием (раз в 12ч)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
           <tr><td class="cmd-col" data-label="Команда"><code>мой воин</code></td><td data-label="Описание">Случайный класс воина с описанием (раз в 12ч)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>наш режим / наш строй</code></td><td data-label="Описание">Форма правления чата — устанавливается 1 раз создателем, далее видна всем</td><td class="access-col" data-label="Доступ"><span class="badge badge-r5">5+</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>Ирис мой / Ирис лучше</code></td><td data-label="Описание">Пасхалка: Немуся ревнует к Ирису (20 дерзких вариантов)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">0+</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -874,6 +981,7 @@
       <span class="tag tag-db">📦 fun_philosophies_record</span>
       <span class="tag tag-db">📦 fun_souls_record</span>
       <span class="tag tag-db">📦 fun_warriors_record</span>
+      <span class="tag tag-db">📦 fun_chat_regime</span>
     </div>
   </section>
 
@@ -1383,7 +1491,7 @@
   <section class="card" id="ai-chat">
     <div class="card-header">
       <h2>🤖 AI Chat <a class="anchor-link" href="#ai-chat" title="Скопировать ссылку">#</a></h2>
-      <span class="version">v1.0.0</span>
+      <span class="version">v1.1.0</span>
       <span class="badge badge-r0">премиум</span>
     </div>
     <div class="card-desc">Общение с AI через OpenRouter. Поддерживает контекст диалога, автоответ при ответе боту. <strong>Доступно только с премиумом</strong> (групповым или личным).</div>
@@ -1394,6 +1502,12 @@
           <tr><td class="cmd-col" data-label="Команда"><code>!спроси текст</code></td><td data-label="Описание">Задать вопрос AI (контекст 20 сообщений, кулдаун 5с, макс. 20/день)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">премиум</span></td></tr>
           <tr><td class="cmd-col" data-label="Команда"><code>!забудь</code></td><td data-label="Описание">Сбросить историю диалога</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">премиум</span></td></tr>
           <tr><td class="cmd-col" data-label="Команда"><code>!режим</code></td><td data-label="Описание">Вкл/выкл автоответ AI при ответе на сообщения бота</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">премиум</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!итоги / !тл;др</code></td><td data-label="Описание">Юмористическая сводка дня по последним ~250 сообщениям (кулдаун 5 мин)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">премиум</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!прожарка @user</code></td><td data-label="Описание">Персональный роаст по статистике пользователя</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">премиум</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>!похвали @user</code></td><td data-label="Описание">Комплимент пользователю по статистике</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">премиум</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>+факт текст / !запомни текст</code></td><td data-label="Описание">Запомнить факт о себе (до 20)</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">премиум</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>мои факты</code></td><td data-label="Описание">Список своих фактов</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">премиум</span></td></tr>
+          <tr><td class="cmd-col" data-label="Команда"><code>-факт N</code></td><td data-label="Описание">Удалить факт по номеру</td><td class="access-col" data-label="Доступ"><span class="badge badge-r0">премиум</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -1541,6 +1655,20 @@
 <div id="copy-toast"><span class="icon">✓</span><span id="copy-toast-text">Скопировано</span></div>
 
 <div class="copy-tip" id="copy-tip"></div>
+
+<div class="modal-overlay" id="commands-modal" role="dialog" aria-modal="true" aria-label="Список команд">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📋 Все команды</h3>
+      <button class="modal-close" id="commands-modal-close" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal-search">
+      <input type="text" id="commands-modal-input" placeholder="Поиск команды...">
+    </div>
+    <div class="modal-list" id="commands-modal-list"></div>
+    <div class="modal-empty" id="commands-modal-empty">Ничего не найдено</div>
+  </div>
+</div>
 
 <script>
   /* ————— COUNTERS ————— */
@@ -1774,6 +1902,76 @@
     });
   }
 
+  /* ————— COMMANDS MODAL ————— */
+  function setupCommandsModal(){
+    var stat = document.getElementById('commands-stat');
+    var modal = document.getElementById('commands-modal');
+    var list = document.getElementById('commands-modal-list');
+    var empty = document.getElementById('commands-modal-empty');
+    var input = document.getElementById('commands-modal-input');
+    var closeBtn = document.getElementById('commands-modal-close');
+    if(!stat || !modal || !list) return;
+
+    var items = [];
+    document.querySelectorAll('main .card').forEach(function(card){
+      card.querySelectorAll('tr').forEach(function(tr){
+        var cmd = tr.querySelector('code');
+        var descTd = tr.querySelector('td[data-label="Описание"]');
+        if(!cmd) return;
+        var name = cmd.textContent.replace(/\s*📋\s*$/, '').trim();
+        var desc = descTd ? descTd.textContent.trim() : '';
+        if(name && name.length < 100){
+          items.push({ name: name, desc: desc });
+        }
+      });
+    });
+
+    function render(){
+      var q = input.value.toLowerCase().trim();
+      var filtered = items.filter(function(it){
+        if(!q) return true;
+        return it.name.toLowerCase().indexOf(q) !== -1 ||
+               it.desc.toLowerCase().indexOf(q) !== -1;
+      });
+      if(filtered.length === 0){
+        list.innerHTML = '';
+        if(empty) empty.classList.add('show');
+        return;
+      }
+      if(empty) empty.classList.remove('show');
+      list.innerHTML = filtered
+        .map(function(it){
+          return '<div class="modal-item">' +
+                 '<code>' + it.name + '</code>' +
+                 '<span class="modal-item-desc">' + it.desc + '</span>' +
+                 '</div>';
+        })
+        .join('');
+    }
+
+    function open(){
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+      if(input){ input.value = ''; render(); }
+    }
+    function close(){
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    stat.addEventListener('click', open);
+    if(closeBtn) closeBtn.addEventListener('click', close);
+    modal.addEventListener('click', function(e){
+      if(e.target === modal) close();
+    });
+    if(input){
+      input.addEventListener('input', function(){ render(); });
+    }
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && modal.classList.contains('show')) close();
+    });
+  }
+
   /* ————— NAV HORIZONTAL SCROLL ————— */
   function setupNavWheel(){
     var nav = document.getElementById('topnav');
@@ -1794,6 +1992,7 @@
     setupCopy();
     setupScrollTop();
     setupSearch();
+    setupCommandsModal();
     setupNavWheel();
   });
 </script>
